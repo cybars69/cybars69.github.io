@@ -1,7 +1,7 @@
 ---
 title: "Demo mode as signed config, not a fork"
 description: "Ephemeral public demo stores that can't send email, take payments or be crawled, driven by one flag in the same signed document as everything else."
-date: 2026-09-24
+date: 2026-07-30
 tags: [Architecture, SaaS, Testing, Cloudflare Workers]
 ---
 
@@ -9,7 +9,7 @@ A commerce platform without a free tier still needs a way for a prospect to try 
 
 ## Safe by default
 
-The flag has to fail in exactly one direction. If the document is missing, unverifiable or malformed, `demoMode` is `false`. A configuration failure must never be able to turn a paying store into a demo, and the reverse is acceptable: a demo that briefly behaves like a real store is far less damaging than a real store that stops taking payments.
+The flag has to fail in exactly one direction. If the document is missing, unverifiable or malformed, `demoMode` is `false`. A configuration failure must never be able to turn a paying store into a demo, and the reverse is acceptable: a demo that briefly behaves like a paying store is far less damaging than a paying store that stops taking payments.
 
 The payload carries three related fields:
 
@@ -17,7 +17,7 @@ The payload carries three related fields:
 { "demoMode": true, "demoExpiresAt": "2026-08-04T00:00:00Z", "demoSignupUrl": "https://example.com/start" }
 ```
 
-The expiry drives a live countdown in the banner. The signup URL must be HTTPS or it is ignored. Both are also ignored unless `demoMode` is true.
+The expiry drives a countdown in the banner. The signup URL must be HTTPS or it is ignored. Both are also ignored unless `demoMode` is true.
 
 ## Suppress at the egress layer
 
@@ -26,7 +26,7 @@ The interesting question is what a demo must **not** be able to do. The answer i
 | Capability | Behaviour in demo |
 |---|---|
 | Email, every path | A transport wrapper intercepts each send, logs `demo_email_simulated` and returns success. Nothing reaches the mail provider |
-| Payments | Checkout completes in simulated mode. No real card entry. Payment webhooks return 403 |
+| Payments | Checkout completes in simulated mode. No card entry. Payment webhooks return 403 |
 | Agent access (MCP and OAuth routes) | Return 403, and admin shows the endpoint with a "connection not allowed" explanation |
 | Media upload | Rejected. Seed imagery stays |
 | Catalogue | Products, variants, types, attributes, categories and collections are view-only. Mutating verbs return 403 |
@@ -38,7 +38,7 @@ The email row is the pattern worth copying. Rather than adding `if (demo)` check
 
 ## What demo mode does not do
 
-It does **not** make the admin read-only. Checkout, order management and storefront serving stay available, because the invariants that protect real stores hold here too, and a prospect should be able to place a test order and fulfil it. Only catalogue data is frozen, because catalogue edits are what make a public demo drift into an ugly state. Everything else stays editable until reset.
+It does **not** make the admin read-only. Checkout, order management and storefront serving stay available, because the invariants that protect paying stores hold here too, and a prospect should be able to place a test order and fulfil it. Only catalogue data is frozen, because catalogue edits are what make a public demo drift into an ugly state. Everything else stays editable until reset.
 
 Demo tenants are given **paid-tier-equivalent entitlements** so gated features are visible, since a demo that hides the product's best parts is not a demo.
 
@@ -63,7 +63,7 @@ The control plane wipes the tenant's commerce and content tables and re-inserts 
 
 ## Takeaways
 
-- A demo is a **configuration of the real product**, not a copy of it.
-- Fail toward the real, paying behaviour.
+- A demo is a **configuration of the product**, not a copy of it.
+- Fail toward the paying behaviour.
 - Suppress side effects by wrapping the boundary, not by sprinkling conditionals.
 - Version and test your seed data against the schema.

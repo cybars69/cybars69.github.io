@@ -2,7 +2,7 @@
 title: "Agency site and GEO audit"
 blurb: "An Astro marketing site for a services agency, and the audit that showed a perfect on-page score does not rank a young domain."
 era: recent
-order: 13
+order: 19
 image: /images/projects/agency-site-geo.png
 alt: "Diagram: Astro site, GEO audit, Search Console, action plan, with llms.txt, schema and long-tail content"
 tags: [Astro, SEO, GEO, Search Console]
@@ -14,7 +14,7 @@ A marketing site for a services agency, built with Astro, along with the strateg
 
 ## The audit
 
-Once the site was live I ran an open-source GEO audit CLI across six representative pages and cross-referenced it with four weeks of Search Console data. The scores landed between 61 and 68 out of 100. Two categories scored **zero on every page**: `llms.txt` (18 points) and AI discovery endpoints (6 points), together the biggest cheap wins available.
+Once the site had launched I ran an open-source GEO audit CLI across six representative pages and cross-referenced it with four weeks of Search Console data. The scores landed between 61 and 68 out of 100. Two categories scored **zero on every page**: `llms.txt` (18 points) and AI discovery endpoints (6 points), together the biggest cheap wins available.
 
 ## What the data actually said
 
@@ -25,7 +25,7 @@ Once the site was live I ran an open-source GEO audit CLI across six representat
 
 ## The caveat that matters
 
-The score is a checklist proxy, not a ranking model. Moving from 61 to 90 is about a day of work, and it will not move a young domain off page six, because the real bottleneck is external trust: links, directories and entity signals. I wrote that up in [a checklist is not a ranking model](/blog/geo-audit-checklist-not-ranking-model/). The answer-extraction side of the same problem is what [aeo-skills](/projects/aeo-skills/) measures.
+The score is a checklist proxy, not a ranking model. Moving from 61 to 90 is about a day of work, and it will not move a young domain off page six, because the bottleneck is external trust: links, directories and entity signals. I wrote that up in [a checklist is not a ranking model](/blog/geo-audit-checklist-not-ranking-model/). The answer-extraction side of the same problem is what [aeo-skills](/projects/aeo-skills/) measures.
 
 ## Stack
 

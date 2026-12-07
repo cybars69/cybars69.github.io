@@ -1,0 +1,25 @@
+---
+// AVIF/WebP with the original as fallback. Sizes come from src/data/images.json (npm run images).
+import images from '../data/images.json';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes?: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+}
+const { src, alt, sizes = '(min-width: 900px) 760px, 100vw', class: cls, loading = 'lazy' } = Astro.props;
+const meta = (images as Record<string, { width: number; height: number; base: string; widths: number[] }>)[src];
+const set = (ext: string) => meta?.widths.map((w) => `${meta.base}-${w}.${ext} ${w}w`).join(', ');
+---
+
+{meta ? (
+  <picture>
+    <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+    <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+    <img src={src} alt={alt} width={meta.width} height={meta.height} loading={loading} decoding="async" class={cls} />
+  </picture>
+) : (
+  <img src={src} alt={alt} loading={loading} decoding="async" class={cls} />
+)}

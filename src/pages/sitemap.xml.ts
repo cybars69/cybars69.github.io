@@ -1,13 +1,15 @@
 import { getCollection } from 'astro:content';
 import { site } from '../data/site';
+import { videos } from '../data/videos';
+import { publishedPosts } from '../lib/numbering';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 export const GET = async () => {
-  const posts = await getCollection('blog');
+  const posts = await publishedPosts();
   const projects = await getCollection('projects');
   const urls: { loc: string; lastmod?: string }[] = [
-    ...['/', '/projects/', '/blog/', '/tools/', '/links/', '/contact/'].map((p) => ({ loc: p })),
+    ...['/', '/projects/', '/blog/', ...(videos.length ? ['/videos/'] : []), '/about/', '/resume/', '/tools/', '/links/', '/contact/'].map((p) => ({ loc: p })),
     ...projects.map((p) => ({ loc: `/projects/${p.id}/` })),
     ...posts.map((p) => ({ loc: `/blog/${p.id}/`, lastmod: p.data.date.toISOString().slice(0, 10) })),
   ];

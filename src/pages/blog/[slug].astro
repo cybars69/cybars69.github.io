@@ -1,23 +1,47 @@
 ---
-import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Article from '../../components/Article.astro';
+import { techNotes, isoDate, shortDate } from '../../lib/numbering';
+import { appNote, readingTime } from '../../lib/appnote';
+import { site, ogImage } from '../../data/site';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const notes = await techNotes();
+  const at = (i: number) => notes[i] && { href: `/blog/${notes[i].post.id}/`, title: notes[i].post.data.title };
+  return notes.map(({ post, tn }, i) => ({ params: { slug: post.id }, props: { post, tn, prev: at(i - 1), next: at(i + 1) } }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, tn, prev, next } = Astro.props;
+const d = post.data;
+const { html, toc } = appNote(post.rendered?.html ?? '');
+const url = new URL(`/blog/${post.id}/`, site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: d.title,
+  description: d.description,
+  datePublished: isoDate(d.date),
+  url,
+  mainEntityOfPage: url,
+  identifier: tn,
+  keywords: d.tags.join(', '),
+  image: new URL(ogImage.src, site.url).href,
+  author: { '@type': 'Person', name: site.fullName, alternateName: site.handle, url: site.url },
+  publisher: { '@type': 'Person', name: site.fullName, url: site.url },
+};
 ---
 
-<Layout title={`${post.data.title} - cybars69`} description={post.data.description} active="blog">
-  <div class="page-top"></div>
-
-  <article class="col-11 col-md-8 col-lg-6 mx-auto frost glow-border border-odd section-card py-4 px-4 mb-5 prose">
-    <div class="tl-when">{post.data.date.toISOString().slice(0, 10)}</div>
-    <h1 class="h3 section-title">{post.data.title}</h1>
-    <Content />
-    <div class="mt-4"><a href="/blog/" class="stack-more">← All posts</a></div>
-  </article>
+<Layout title={`${d.title} · ${site.name}`} description={d.description} active="blog" ogType="article" jsonLd={jsonLd}>
+  <Article
+    back={{ href: '/blog/', label: 'Writing' }}
+    label={`${shortDate(d.date)} · ${readingTime(post.body)} min read`}
+    title={d.title}
+    lead={d.description}
+    toc={toc}
+    html={html}
+    tags={d.tags.map((t) => ({ label: t, href: `/blog/?tag=${encodeURIComponent(t)}` }))}
+    prev={prev}
+    next={next}
+  />
 </Layout>

@@ -1,12 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
 ---
 
-<Layout title="Not found - cybars69" description="That page doesn't exist." active="home">
-  <div class="py-4 col-10 my-5"></div>
-  <div class="col-10 col-md-6 col-lg-4 mx-auto frost py-4 my-5 px-4 text-center glow-border border-odd homepage">
-    <div class="col-12 text-center h2 head">404</div>
-    <div class="col-12 text-center h4 head mt-4">Nothing here.</div>
-    <div class="mt-4"><a href="/" class="stack-more">← Back home</a></div>
+<Layout title={`Page not found · ${site.name}`} description="This page isn't here.">
+  <div class="lost">
+    <div>
+      <h1>This page isn’t here.</h1>
+      <p class="lead">It may have moved, or the link has a typo.</p>
+      <ul class="inline-list"><li><a href="/">Home</a></li><li><a href="/projects/">Work</a></li><li><a href="/blog/">Writing</a></li></ul>
+    </div>
+    <div class="lost-fig" aria-hidden="true">
+      <svg viewBox="0 0 400 120">
+        <g class="sk">
+          <rect x="4" y="28" width="120" height="60" rx="10" />
+          <path d="M128 58 C150 52 172 64 196 57" />
+          <rect x="276" y="28" width="120" height="60" rx="10" stroke-dasharray="7 7" />
+        </g>
+        <text x="64" y="63">link</text>
+        <text x="336" y="63">page</text>
+      </svg>
+      <span class="note">I’ll look into it</span>
+    </div>
   </div>
 </Layout>

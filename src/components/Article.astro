@@ -1,0 +1,73 @@
+---
+// One layout for posts and project pages. The `lead` slot sits between the introduction and the body.
+import type { TocEntry } from '../lib/appnote';
+
+type Neighbour = { href: string; title: string };
+interface Props {
+  back: { href: string; label: string };
+  label: string;
+  title: string;
+  lead: string;
+  stamp?: string;
+  toc: TocEntry[];
+  html: string;
+  tags: { label: string; href?: string }[];
+  prev?: Neighbour;
+  next?: Neighbour;
+}
+const { back, label, title, lead, stamp, toc, html, tags, prev, next } = Astro.props;
+---
+
+<article class="article">
+  <header class="art-head">
+    <p class="back"><a href={back.href}>← {back.label}</a></p>
+    <p class="label">{label}{stamp && <span class="stamp">{stamp}</span>}</p>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+  </header>
+
+  <div class:list={['art-body', { 'has-toc': toc.length >= 3 }]}>
+    {toc.length >= 3 && (
+      <nav class="toc" aria-label="On this page">
+        <details>
+          <summary>On this page</summary>
+          <ol>{toc.map((t) => <li class={`d${t.depth}`}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+        </details>
+        <script is:inline>
+          // beside the text there's room to keep it open
+          document.querySelector('.toc details').open = matchMedia('(min-width: 1200px)').matches;
+        </script>
+      </nav>
+    )}
+    <div class="art-main">
+      <slot name="lead" />
+      <div class="prose" set:html={html} />
+    </div>
+  </div>
+
+  <footer class="art-foot">
+    {tags.length > 0 && (
+      <ul class="tags" aria-label="Topics">{tags.map((t) => <li>{t.href ? <a href={t.href}>{t.label}</a> : t.label}</li>)}</ul>
+    )}
+    {(prev || next) && (
+      <nav class="pager" aria-label="More to read">
+        {next && <a href={next.href}><span class="label">Next</span><span>{next.title}</span></a>}
+        {prev && <a href={prev.href}><span class="label">Previous</span><span>{prev.title}</span></a>}
+      </nav>
+    )}
+  </footer>
+</article>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>('.prose figure.code')) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', async () => {
+      const ok = await navigator.clipboard.writeText(fig.querySelector('pre')?.textContent ?? '').then(() => true, () => false);
+      btn.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+      setTimeout(() => (btn.textContent = 'Copy'), 2000);
+    });
+    fig.querySelector('figcaption')?.append(btn);
+  }
+</script>

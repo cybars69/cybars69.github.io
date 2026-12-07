@@ -23,7 +23,7 @@ export const toolGroups: ToolGroup[] = [
       { name: 'MongoDB', use: 'Document store for internship services and early projects.', where: ['Internships', 'Early projects'] },
       { name: 'Redis', use: 'OTP challenges with atomic rate limits and lockouts, plus caching.', where: [STUDIO, 'Airnguru'] },
       { name: 'SQLAlchemy', use: 'ORM for the booking agent and the interview tool.', where: [STUDIO, 'Internal tool'] },
-      { name: 'WebSockets & Socket.IO', use: 'A streaming transcription pipeline, and real-time voice in the interview tool.', where: ['Kore.ai', 'Internal tool'] },
+      { name: 'WebSockets & Socket.IO', use: 'A streaming transcription pipeline, and streaming voice in the interview tool.', where: ['Kore.ai', 'Internal tool'] },
     ],
   },
   {
@@ -37,7 +37,7 @@ export const toolGroups: ToolGroup[] = [
       { name: 'MCP', use: 'Exposing commerce operations and clinic information to agents, with OAuth and plan-aware tool gating.', where: [STUDIO] },
       { name: 'Agent Skills', use: 'Authoring installable skills for coding agents.', where: ['Open source'], href: '/projects/aeo-skills/' },
       { name: 'Tool calling & evals', use: 'Tenant-scoped tool loops, and an eval runner as part of a rebuild plan.', where: [STUDIO] },
-      { name: 'Speech pipelines', use: 'Speech-to-text and text-to-speech for real-time voice interviews.', where: ['Internal tool'] },
+      { name: 'Speech pipelines', use: 'Speech-to-text and text-to-speech for streaming voice interviews.', where: ['Internal tool'] },
     ],
   },
   {
@@ -54,6 +54,9 @@ export const toolGroups: ToolGroup[] = [
       { name: 'Webhooks & OAuth', use: 'HMAC-signed commands with replay guards, and OAuth for agent access.', where: [STUDIO] },
       { name: 'iCal', use: 'Availability feeds for calendar sync between a marketplace and its hosts.', where: [STUDIO] },
       { name: 'Google Sheets API', use: 'A lead pipeline through a service account, keeping attribution columns.', where: [STUDIO] },
+      { name: 'Entra ID', use: 'Single sign-on for internal applications.', where: ['Enterprise work'] },
+      { name: 'Microsoft Graph', use: 'Connecting internal applications to Microsoft 365.', where: ['Enterprise work'] },
+      { name: 'Power Automate', use: 'Automation around internal applications.', where: ['Enterprise work'] },
       { name: 'Server-side conversions', use: 'Meta and GA4 server-side events, sent when a lead becomes revenue.', where: [STUDIO] },
     ],
   },
@@ -63,6 +66,7 @@ export const toolGroups: ToolGroup[] = [
     intro: 'From Lambda fleets to one Worker per tenant.',
     items: [
       { name: 'AWS', use: 'Lambda, SQS, DynamoDB, Aurora, Cognito, CloudFormation, WAF, CloudWatch, EC2 and S3. A batch job went from 170 s to 40 s on distributed Lambda workers.', where: ['Airnguru'] },
+      { name: 'Azure', use: 'Hosting enterprise applications.', where: ['Enterprise work'] },
       { name: 'Google Cloud & BigQuery', use: 'Redesigned a BigQuery process from 10 GB to 800 MB of memory.', where: ['Airnguru'] },
       { name: 'Cloudflare Workers, KV, D1, R2', use: 'A Worker per store, signed config in KV, tenant databases in D1, uploads in R2.', where: [STUDIO] },
       { name: 'Docker & Compose', use: 'Application stacks, migration containers and workers.', where: [STUDIO, 'Internal tool'] },
@@ -97,8 +101,8 @@ export const toolGroups: ToolGroup[] = [
       { name: 'Ant Design', use: 'The work-order board UI.', where: [STUDIO] },
       { name: 'Mantine & Zustand', use: 'UI and state for the interview tool.', where: ['Internal tool'] },
       { name: 'TanStack Query', use: 'Data fetching and caching in the work-order board.', where: [STUDIO] },
-      { name: 'PWA', use: 'An installable merchant app for hosts.', where: [STUDIO] },
-      { name: 'Bootstrap', use: 'The layout of this site, unchanged since the first version.', where: ['This site'] },
+      { name: 'PWAs', use: 'An installable merchant app for hosts, and an offline-first iPad app for event leads.', where: [STUDIO, 'Gruve'] },
+      { name: 'Bootstrap', use: 'The layout of the earlier versions of this site.', where: ['This site'] },
     ],
   },
   {
@@ -119,7 +123,7 @@ export const toolGroups: ToolGroup[] = [
     items: [
       { name: 'ADRs', use: 'A short decision record for each architectural choice, so scope arguments become edits.', where: [STUDIO] },
       { name: 'Contract tests', use: 'Shared fixtures asserted from both sides of a service boundary.', where: [STUDIO] },
-      { name: 'Docs as the system of record', use: 'Short agent-readable maps, checked structure and graded quality per domain.', where: ['Open source', STUDIO] },
+      { name: 'Docs as the system of record', use: 'AGENTS.md as a short map, with decision and handoff logs kept in the repo.', where: [STUDIO] },
       { name: 'Claude Code & Cursor', use: 'Agentic coding, audits and repo-level workflows.', where: ['Daily'] },
     ],
   },

@@ -1,9 +1,10 @@
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages serves this repo's /docs folder, so the build lands there.
-// Commit docs/ after every `npm run build`.
+// The build lands in dist/, which wrangler.jsonc uploads as the Worker's static assets on every deploy.
 export default defineConfig({
-  site: 'https://cybars69.github.io',
-  outDir: './docs',
+  site: 'https://arsalan.sh',
+  outDir: './dist',
   build: { format: 'directory' },
+  // Code is one colour, with comments muted in src/lib/appnote.ts.
+  markdown: { syntaxHighlight: false },
 });

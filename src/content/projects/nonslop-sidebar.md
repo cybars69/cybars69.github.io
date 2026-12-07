@@ -2,13 +2,13 @@
 title: "Nonslop Sidebar"
 blurb: "A UX-first sidebar navigation skill for AI coding agents. Accessible, responsive, and actually usable."
 era: recent
-order: 2
+order: 21
 image: /images/projects/nonslop-sidebar-after.png
 alt: "A redesigned sidebar with task-based groups, disclosure controls and a clear active destination"
 tags: [Agent Skills, UX, Accessibility]
 github: https://github.com/cybars69/nonslop-sidebar
 kind: "Open source"
-featured: true
+featured: false
 readme: true
 ---
 
@@ -287,20 +287,6 @@ Structural validation confirms packaging and metadata. It does not replace behav
 ## Contributing
 
 Contributions are welcome when they improve navigation decisions, accessibility, platform accuracy, or evidence quality. Read [`CONTRIBUTING.md`](https://github.com/cybars69/nonslop-sidebar/blob/main/CONTRIBUTING.md) before opening an issue or pull request.
-
-## Star history
-
-<div align="center">
-
-<a href="https://www.star-history.com/#cybars69/nonslop-sidebar&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=cybars69/nonslop-sidebar&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=cybars69/nonslop-sidebar&type=Date" />
-    <img alt="Nonslop Sidebar GitHub star history" src="https://api.star-history.com/svg?repos=cybars69/nonslop-sidebar&type=Date" />
-  </picture>
-</a>
-
-</div>
 
 ## Citation
 

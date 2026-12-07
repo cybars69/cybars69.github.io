@@ -1,7 +1,7 @@
 ---
 title: "Two currencies, one invoice: keeping subscription billing and shopper commerce apart"
 description: "A multi-tenant platform that bills merchants in one currency while their shoppers pay in another, and the bugs that appear when the two share a field."
-date: 2026-09-24
+date: 2026-08-09
 tags: [Billing, Architecture, Payments, SaaS]
 ---
 

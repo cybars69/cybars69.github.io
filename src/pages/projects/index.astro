@@ -1,45 +1,54 @@
 ---
-import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { caseStudies, category, retired } from '../../lib/numbering';
+import { site } from '../../data/site';
 
-const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const sections = [
-  {
-    id: 'recent',
-    title: 'Recent work',
-    intro: 'Open source, plus studio and client work. Client and studio projects are anonymized: no names, no domains, just the engineering.',
-    items: all.filter((p) => p.data.era === 'recent'),
-  },
-  {
-    id: 'side',
-    title: 'Side projects',
-    intro: 'Smaller things built for curiosity or for college.',
-    items: all.filter((p) => p.data.era === 'side'),
-  },
-  {
-    id: 'pre-ai',
-    title: 'Pre-AI-slop',
-    intro: 'Written by hand, before AI coding tools were part of my workflow. Everything from the first version of this site.',
-    items: all.filter((p) => p.data.era === 'pre-ai'),
-  },
+const projects = (await caseStudies()).map(({ project }) => project);
+const groups = [
+  { id: 'recent', title: 'Recent work', intro: '' },
+  { id: 'side', title: 'Side projects', intro: 'Smaller things, built for curiosity or for college.' },
+  { id: 'pre-ai', title: 'Written by hand', intro: 'From before AI coding tools were part of how I work.' },
 ];
+const categories = ['Employment', 'Client', 'Open source', 'Side project', 'Written by hand'];
 ---
 
-<Layout title="Projects - cybars69" description="Things Arsalan Sheikh (cybars69) has built: agent skills, commerce and booking platforms, scrapers, generative art and more." active="projects">
-  <div class="page-top"></div>
+<Layout
+  title={`Work · ${site.name}`}
+  description="Things Arsalan Sheikh has built: internal tools, commerce and booking platforms, data pipelines, agent skills, generative art and more."
+  active="projects"
+>
+  <header class="page-head">
+    <h1>Work</h1>
+    <p class="lead">Platforms, pipelines, agents and tools. Client and studio projects are anonymous: no names, just the engineering.</p>
+  </header>
 
-  {sections.map((s) => (
-    <section id={s.id} class="mb-5">
-      <h2 class="section-title text-center text-light">{s.title}</h2>
-      <p class="text-center text-light col-10 col-md-6 mx-auto section-intro">{s.intro}</p>
-      <div class="row col-10 p-3 my-2 mx-auto text-light text-center">
-        {s.items.map((p) => <ProjectCard project={p} />)}
-      </div>
-    </section>
-  ))}
+  <form class="filters" data-filters hidden aria-label="Filter projects">
+    <button type="reset" class="chip" aria-pressed="true">All</button>
+    {categories.map((c) => <label class="chip"><input type="checkbox" name="cat" value={c} /><span>{c}</span></label>)}
+    <p class="count" data-count aria-live="polite"></p>
+  </form>
 
-  <div class="text-center text-light mb-5">
-    More on <a href="https://github.com/cybars69?tab=repositories" target="blank" rel="noreferrer" class="stack-more">GitHub →</a>
+  <div data-list>
+    {groups.map((g) => (
+      <section class="group" id={g.id} data-group aria-labelledby={`h-${g.id}`}>
+        <h2 id={`h-${g.id}`}>{g.title}</h2>
+        {g.intro && <p>{g.intro}</p>}
+        <div class="work-grid">
+          {projects.filter((p) => p.data.era === g.id).map((p) => (
+            <WorkCard project={p} stamp={retired(p.data) ? 'Retired' : undefined} data-item data-cat={category(p.data)} />
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
+
+  <p>More on <a href="https://github.com/cybars69?tab=repositories" rel="noreferrer">GitHub</a>.</p>
 </Layout>
+
+<script>
+  import { selector } from '../../scripts/selector';
+  const form = document.querySelector<HTMLFormElement>('[data-filters]');
+  const list = document.querySelector<HTMLElement>('[data-list]');
+  if (form && list) selector(form, list, 'cat', { 'Hand-written': 'Written by hand' });
+</script>

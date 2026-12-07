@@ -1,7 +1,7 @@
 ---
 title: "Plans that never block checkout"
 description: "Designing subscription tiers for a multi-tenant commerce platform so that billing state can never take a store's checkout offline."
-date: 2026-09-24
+date: 2026-07-31
 tags: [Architecture, SaaS, Billing, Cloudflare]
 ---
 
@@ -20,7 +20,7 @@ That split makes a set of invariants possible, because the store simply has no i
 3. The merchant's own analytics and diagnostics are never gated.
 4. Baseline login security is available at every tier.
 5. There are no count caps on products, pages or coupons.
-6. Live shopper pricing never changes because of a billing event.
+6. The prices shoppers see never changes because of a billing event.
 
 ## The rules that fall out of it
 
@@ -36,7 +36,7 @@ That split makes a set of invariants possible, because the store simply has no i
 
 ## Defaults are a security decision
 
-A missing entitlement resolves to the *restrictive* value, with exceptions where restriction would itself be harmful. An unresolved plan falls back to the lowest tier's capabilities plus a visible "plan not resolved" banner. Forwarding purchase events to a merchant's ad account is off unless explicitly granted, because it writes into their real ad spend and can't be retracted.
+A missing entitlement resolves to the *restrictive* value, with exceptions where restriction would itself be harmful. An unresolved plan falls back to the lowest tier's capabilities plus a visible "plan not resolved" banner. Forwarding purchase events to a merchant's ad account is off unless explicitly granted, because it writes into their ad spend and can't be retracted.
 
 And one bug earned a warning in the docs in bold: **never send `null` as a filler for a quota.** In this system `null` means unmetered. A lookup failure once turned into unlimited admin builds. The fix is a rule, not a patch: "unknown" and "unlimited" must never share a representation.
 

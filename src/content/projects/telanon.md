@@ -4,7 +4,7 @@ blurb: "Send anonymous messages to people."
 era: pre-ai
 order: 3
 image: /images/projects/telanon.png
-alt: "Secret messages site Telanon Arsalan sheikh cybars69"
+alt: "The Telanon inbox: a shareable link, a logout button and the message No messages for you yet"
 tags: [Web app, Anonymous messaging]
 status: killed
 kind: "Hand-written · killed"

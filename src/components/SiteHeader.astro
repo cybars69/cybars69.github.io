@@ -1,0 +1,35 @@
+---
+import Logo from './Logo.astro';
+import { menu, type PageKey } from '../data/nav';
+
+interface Props {
+  active?: PageKey;
+}
+const { active } = Astro.props;
+const current = (key: PageKey) => (key === active ? 'page' : undefined);
+---
+
+<header class="site-head">
+  <a class="brand" href="/" aria-label="arsalan, home"><Logo size={34} variant="small" /><span>arsalan</span></a>
+  <nav aria-label="Main">
+    {/* Two copies, one shown at a time: a closed <details> can't show its links on wide screens in every browser. */}
+    <ul class="menu-wide">
+      {menu.map((m) => <li><a href={m.href} class:list={{ cta: m.key === 'contact' }} aria-current={current(m.key)}>{m.label}</a></li>)}
+    </ul>
+    <details class="menu-small">
+      <summary>Menu</summary>
+      <ul>
+        {menu.map((m) => <li><a href={m.href} class:list={{ cta: m.key === 'contact' }} aria-current={current(m.key)}>{m.label}</a></li>)}
+      </ul>
+    </details>
+  </nav>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.menu-small');
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu?.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>

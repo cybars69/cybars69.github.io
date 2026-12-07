@@ -2,7 +2,7 @@
 title: "White-label LMS"
 blurb: "A learning platform with courses, pathways and quizzes, deployed once per customer on Cloudflare Workers with its own database."
 era: recent
-order: 6
+order: 15
 image: /images/projects/lms-platform.png
 alt: "Diagram: learner, portal, Worker plus D1, quiz engine, with single session, pathways and certificates"
 tags: [Cloudflare Workers, D1, Better Auth]

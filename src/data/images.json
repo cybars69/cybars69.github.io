@@ -1,0 +1,290 @@
+{
+  "/images/arse.jpg": {
+    "width": 818,
+    "height": 818,
+    "base": "/images/opt/arse",
+    "widths": [
+      240,
+      480
+    ]
+  },
+  "/images/projects/aeo-skills.jpg": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/aeo-skills",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/agency-site-geo.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/agency-site-geo",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/agent-assist-contact-centers.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/agent-assist-contact-centers",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/airline-pricing-pipelines.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/airline-pricing-pipelines",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/billing-tracker.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/billing-tracker",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/bio-rad-internal-tools.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/bio-rad-internal-tools",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/ble-image-transfer.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/ble-image-transfer",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/booking-agent.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/booking-agent",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/clinic-lead-pipeline.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/clinic-lead-pipeline",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/clinic-queue-platform.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/clinic-queue-platform",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/commerce-platform.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/commerce-platform",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/concentration-prediction.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/concentration-prediction",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/construction-ledger.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/construction-ledger",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/gen-art.png": {
+    "width": 980,
+    "height": 551,
+    "base": "/images/opt/gen-art",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/hardware-procurement-tracker.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/hardware-procurement-tracker",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/healthcare-logistics.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/healthcare-logistics",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/hospitality-marketplace.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/hospitality-marketplace",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/img-split.png": {
+    "width": 1738,
+    "height": 978,
+    "base": "/images/opt/img-split",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/interview-practice.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/interview-practice",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/lms-platform.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/lms-platform",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/members-video-platform.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/members-video-platform",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/nonslop-sidebar-after.png": {
+    "width": 786,
+    "height": 1400,
+    "base": "/images/opt/nonslop-sidebar-after",
+    "widths": [
+      480,
+      786
+    ]
+  },
+  "/images/projects/nonslop-sidebar-before.png": {
+    "width": 786,
+    "height": 1400,
+    "base": "/images/opt/nonslop-sidebar-before",
+    "widths": [
+      480,
+      786
+    ]
+  },
+  "/images/projects/offline-lead-capture.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/offline-lead-capture",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/storefront-on-workers.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/storefront-on-workers",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/telanon.png": {
+    "width": 1215,
+    "height": 683,
+    "base": "/images/opt/telanon",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/tender-authorisation-portal.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/tender-authorisation-portal",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/valor-tutors-og.jpg": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/valor-tutors-og",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/web-cloner.png": {
+    "width": 1743,
+    "height": 980,
+    "base": "/images/opt/web-cloner",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/word2video.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/word2video",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/work-order-board.png": {
+    "width": 1200,
+    "height": 630,
+    "base": "/images/opt/work-order-board",
+    "widths": [
+      480,
+      960
+    ]
+  }
+}

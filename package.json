@@ -7,9 +7,19 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "sync:skills": "node scripts/sync-skill-readmes.mjs"
+    "test": "node --test 'test/*.test.ts'",
+    "sync:skills": "node scripts/sync-skill-readmes.mjs",
+    "images": "node scripts/optimize-images.mjs",
+    "deploy": "wrangler deploy --secrets-file .prod.vars",
+    "worker:dev": "wrangler dev",
+    "share": "node scripts/share.mjs"
   },
   "dependencies": {
     "astro": "^7.3.5"
+  },
+  "devDependencies": {
+    "cloudflared": "^0.7.3",
+    "sharp": "^0.35.4",
+    "wrangler": "^4.156.0"
   }
 }

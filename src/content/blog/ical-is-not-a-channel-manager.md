@@ -1,7 +1,7 @@
 ---
 title: "iCal is not a channel manager: what ARI restrictions are and why a booking engine needs them"
-description: "An audit of a stays marketplace against what a real online travel agency needs, and the availability, rates and inventory model behind it."
-date: 2026-09-24
+description: "An audit of a stays marketplace against what an online travel agency needs, and the availability, rates and inventory model behind it."
+date: 2026-03-25
 tags: [Marketplaces, Data modelling, Booking systems, Audits]
 ---
 
@@ -57,7 +57,7 @@ The important design choice is that restrictions are **per night and per channel
 
 ## The booking lifecycle had holes too
 
-The core flow was quote, payment, confirmation. A real OTA also needs:
+The core flow was quote, payment, confirmation. An OTA also needs:
 
 - **amendments** (change dates or guests),
 - **partial cancellation**,
@@ -65,7 +65,7 @@ The core flow was quote, payment, confirmation. A real OTA also needs:
 - **invoices and receipts** (there was no endpoint to download one),
 - and **reconciliation artefacts** for merchants.
 
-None of those are exotic. They are what happens on day three of a real guest's stay.
+None of those are exotic. They are what happens on day three of a guest's stay.
 
 ## Other gaps the audit named
 

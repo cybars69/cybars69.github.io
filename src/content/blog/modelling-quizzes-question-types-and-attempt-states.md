@@ -1,11 +1,11 @@
 ---
 title: "Modelling quizzes: question types, manual grading and the attempt state you didn't know you needed"
 description: "What I learned by reading the source of a mature open-source LMS plugin before designing a quiz schema."
-date: 2026-09-24
+date: 2026-09-26
 tags: [Data modelling, LMS, Databases, Requirements]
 ---
 
-Before writing a schema for a learning platform's quiz module, I read the source of a mature open-source LMS plugin, both its data models and its enums, purely as a **reference for functionality**. Nothing was ported. Every feature was reimplemented and each got a scope decision. Reading real code beats reading screenshots because code shows you the states that no screenshot captures.
+Before writing a schema for a learning platform's quiz module, I read the source of a mature open-source LMS plugin, both its data models and its enums, purely as a **reference for functionality**. Nothing was ported. Every feature was reimplemented and each got a scope decision. Reading code beats reading screenshots because code shows you the states that no screenshot captures.
 
 ## Two levels, and a grant
 

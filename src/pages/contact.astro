@@ -1,109 +1,104 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
 ---
 
-<Layout title="Contact - cybars69" description="Get in touch with Arsalan Sheikh (cybars69)." active="contact">
-    <div class="p-5 col-10 my-5"></div>
+<Layout title={`Contact · ${site.name}`} description="Get in touch with Arsalan Sheikh by email or with the contact form." active="contact">
+  <header class="page-head" id="channels">
+    <h1>Contact</h1>
+    <p class="lead">
+      Email is the most reliable: <a href={`mailto:${site.email}`}>{site.email}</a>
+      <button type="button" class="copy needs-js" data-copy={site.email}>Copy</button>
+      <span class="sr-only" role="status" data-copied></span>
+    </p>
+  </header>
 
-    <div id="form-submitted" class="col-11 col-md-6 col-xl-4 mx-auto text-center text-light h4 frost glow-border border-even py-5" style="display: none;">
-        Thanks for your interest!<br>We will reach out shortly!
-    </div>
-
-    <div id="form-error" class="col-11 col-md-6 col-xl-4 mx-auto text-center text-light frost glow-border border-odd py-3 mb-3" style="display: none;">
-        Couldn't send that right now.<br>Email me at <a href="mailto:sheikharsalan7222+cybars69gh@gmail.com" style="text-decoration: underline;">sheikharsalan7222+cybars69gh@gmail.com</a> instead.
-    </div>
-
-    <div id="form" class="col-11 col-md-6 col-xl-4 mx-auto text-center frost glow-border border-even py-5">
-        <form onsubmit="submitForm(event)">
-            <div class="form-group row mx-auto">
-                <div class="col-11 col-lg-8 mx-auto">
-                    <div class="input-group">
-                        <input id="name" name="name" placeholder="Name" type="text" class="form-control frost linkX border-odd input-field" required>
-                    </div>
-                </div>
-            </div>
-            <div class="form-group row mx-auto">
-                <div class="col-11 col-lg-8 mx-auto">
-                    <div class="input-group">
-                        <input id="ph_no" name="ph_no" placeholder="Phone Number (Optional)" type="text" class="form-control frost linkX border-even input-field">
-                    </div>
-                </div>
-            </div>
-            <div class="form-group row mx-auto">
-                <div class="col-11 col-lg-8 mx-auto">
-                    <div class="input-group">
-                        <input id="email" name="email" placeholder="Email" type="email" class="form-control frost linkX border-odd input-field" required>
-                    </div>
-                </div>
-            </div>
-            <div class="form-group row mx-auto">
-                <div class="col-11 col-lg-8 mx-auto">
-                    <div class="input-group">
-                        <textarea class="form-control mx-auto frost linkX border-even input-field" id="desc" rows="4" placeholder="Details" required></textarea>
-                    </div>
-                </div>
-            </div>
-            <div class="form-group row">
-                <div class="col-11 col-lg-8 px-4 mx-auto ">
-                    <button name="submit" type="submit" class="btn frost linkX border-odd btn-block mx-auto">
-                        <div class="" id="submit-btn">
-                            Submit Request
-                        </div>
-                        <div class="" id="submit-loader" style="display: none;">
-                            <div class="text-center col-12 mx-auto">
-                                <div class="spinner-grow spinner-grow-sm text-light"></div>
-                                <div class="spinner-grow spinner-grow-sm text-light"></div>
-                                <div class="spinner-grow spinner-grow-sm text-light"></div>
-                                <div class="spinner-grow spinner-grow-sm text-light"></div>
-                            </div>
-                        </div>
-                    </button>
-                </div>
-            </div>
-        </form>
-    </div>
-
-    <script is:inline>
-        function formSubmitted() {
-            document.getElementById("form-submitted").style.display = "block";
-            document.getElementById("form").style.display = "none";
-        }
-
-        function submitForm(e) {
-            document.getElementById("submit-btn").style.display = "none";
-            document.getElementById("submit-loader").style.display = "block ";
-            e.preventDefault();
-            const name = document.getElementById('name').value
-            const ph_no = document.getElementById('ph_no').value
-            const email = document.getElementById('email').value
-            const desc = document.getElementById('desc').value
-            console.log(name, ph_no, email, desc);
-            fetch("https://forms-free.herokuapp.com/newEntry", {
-                    headers: {
-                        'Accept': 'application/json',
-                        'Content-Type': 'application/json'
-                    },
-                    method: "POST",
-                    body: JSON.stringify({
-                        "name": name,
-                        "ph_no": ph_no || 69420,
-                        "email": email,
-                        "desc": desc
-                    })
-                })
-                .then(response => response.json())
-                .then(data => {
-                    console.log(data)
-                    if (data.success === 1)
-                        formSubmitted()
-                    else window.location.href = '/'
-                })
-                .catch(function(res) {
-                    console.log(res)
-                    document.getElementById("submit-btn").style.display = "block";
-                    document.getElementById("submit-loader").style.display = "none";
-                    document.getElementById("form-error").style.display = "block";
-                })
-        }
-    </script>
+  <section id="request" aria-labelledby="h-form">
+    <h2 id="h-form">Or write here</h2>
+    {/* The Worker behind this reads JSON, so the form needs its script. */}
+    <noscript><p>This form needs JavaScript. Email works without it.</p></noscript>
+    <form class="form needs-js" data-contact action="/api/contact" method="post" novalidate>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" autocomplete="name" required maxlength="200" aria-describedby="e-name" data-missing="Enter your name." />
+        <p class="err" id="e-name"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="320" aria-describedby="e-email" data-missing="Enter your email address, so I can reply." data-wrong="That address looks incomplete. It should look like name@example.com." />
+        <p class="err" id="e-email"></p>
+      </div>
+      <div class="field">
+        <label for="f-phone">Phone <span>(optional)</span></label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" />
+      </div>
+      <div class="field">
+        <label for="f-message">Message</label>
+        <textarea id="f-message" name="message" rows="7" required maxlength="5000" aria-describedby="e-message" data-missing="Write a message. A sentence or two is enough."></textarea>
+        <p class="err" id="e-message"></p>
+      </div>
+      <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off" /></label>
+      <div><button class="btn primary" type="submit">Send message</button></div>
+      <p class="form-status" role="status" data-status></p>
+    </form>
+  </section>
 </Layout>
+
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const copied = document.querySelector<HTMLElement>('[data-copied]');
+  copy?.addEventListener('click', async () => {
+    const ok = await navigator.clipboard.writeText(copy.dataset.copy!).then(() => true, () => false);
+    copy.textContent = ok ? 'Copied' : 'Couldn’t copy';
+    if (copied) copied.textContent = ok ? 'Email address copied' : 'Could not copy the address';
+    setTimeout(() => { copy.textContent = 'Copy'; if (copied) copied.textContent = ''; }, 2000);
+  });
+
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  const status = form?.querySelector<HTMLElement>('[data-status]');
+  const fields = [...(form?.querySelectorAll<Field>('[required]') ?? [])];
+  // the same test the Worker applies
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const check = (f: Field) => {
+    const v = f.value.trim();
+    const msg = !v ? f.dataset.missing! : f.type === 'email' && !EMAIL.test(v) ? f.dataset.wrong! : '';
+    document.getElementById(`e-${f.name}`)!.textContent = msg;
+    f.setAttribute('aria-invalid', String(!!msg));
+    return !msg;
+  };
+  // once a field has been marked wrong, clear the message as soon as it's fixed
+  for (const f of fields) f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!status) return;
+    status.className = 'form-status';
+    status.textContent = '';
+    const wrong = fields.filter((f) => !check(f));
+    if (wrong.length) return wrong[0].focus();
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    btn.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      const { ref } = (await res.json().catch(() => ({}))) as { ref?: string };
+      form.reset();
+      status.textContent = `Got it. A copy is on its way to your inbox, and I’ll reply by email.${ref ? ` Your reference is ${ref}.` : ''}`;
+    } catch (err) {
+      status.className = 'form-status err';
+      status.textContent =
+        (err as Error).message === '429'
+          ? 'That’s a lot of messages at once. Wait a minute and send it again.'
+          : 'It didn’t send. Your message is still here: try again, or email it to me instead.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

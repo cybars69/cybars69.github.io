@@ -1,0 +1,193 @@
+%-------------------------
+% Résumé: Arsalan Ahmad Sheikh
+% Build: tectonic resume/Arsalan_Sheikh-Resume.tex --outdir public/resumes
+%-------------------------
+
+\documentclass[hidelinks,letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{pdftitle={Arsalan Ahmad Sheikh, Software Engineer}, pdfauthor={Arsalan Ahmad Sheikh}}
+\definecolor{link}{rgb}{0.07,0.22,0.45}
+\newcommand{\proj}[2]{\href{https://arsalan.sh/projects/#1/}{\color{link}#2}}
+
+\addtolength{\oddsidemargin}{-0.375in}
+\addtolength{\evensidemargin}{-0.375in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[2]{
+  \item\small{
+    \textbf{#1}{: #2 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+\renewcommand{\labelitemii}{$\circ$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+%----------HEADING-----------------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{{\Large \href{https://arsalan.sh/}{Arsalan Ahmad Sheikh}}} & Email: \href{mailto:a@arsalan.sh}{a@arsalan.sh}\\
+  Software Engineer \textbar{} Forward Deployed & Mobile: +91-600-532-8558 \\
+  \href{https://arsalan.sh}{arsalan.sh} \textbar{} \href{https://www.linkedin.com/in/arsalan-a-sheikh/}{LinkedIn} \textbar{} \href{https://github.com/cybars69}{GitHub} & Kashmir, India \\
+\end{tabular*}
+
+\section*{Summary}
+Software engineer who walks into a business, learns how it runs, and leaves it running on software. At Bio-Rad, shipped or piloted \textbf{9 internal applications in the first 60 days across 6 business units}. Before that, lead engineer and architect across commerce, hospitality, healthcare and media products, working from first requirement to production. Earlier, made an airline pricing pipeline four times faster and took contact-centre transcription from 10 seconds to under 1. Founder since 2020.
+
+\section{Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Gruve, embedded at Bio-Rad}{Remote}
+{Forward Deployed Engineer}{October 2026 -- Present}
+\resumeItemListStart
+  \resumeItem{\proj{bio-rad-internal-tools}{Nine applications in 60 days}}
+    {Work directly with sales, regulatory affairs, finance, procurement, IT and marketing, turning manual processes into software people use every day.}
+  \resumeItem{Product safety notices}
+    {Removed most of the manual work behind each notice, with one tamper-proof record from first alert to closure that's ready for an audit at any time. In production.}
+  \resumeItem{\proj{tender-authorisation-portal}{Tender authorisation}}
+    {Put requests, multi-level approvals and digitally signed letters on one path, with approval from a phone and a full audit trail. The business changes its own approval rules. In production.}
+  \resumeItem{\proj{hardware-procurement-tracker}{Hardware procurement}}
+    {Gave everyone involved one view of where each purchase stands, from request to goods receipt. A language model reads supplier quotes into a side-by-side comparison, and a person makes the call. In production.}
+  \resumeItem{Spend and sales intelligence}
+    {Gave teams one trusted place for spend history and sales performance, so decisions start from the same figures. In production.}
+  \resumeItem{\proj{offline-lead-capture}{Event lead capture}}
+    {Built an iPad app that works with no internet, so a lead is never lost to bad Wi-Fi. Each lead is encrypted before it's stored or sent, and kept until the server confirms it. Marketing designs its own forms. In production.}
+  \resumeItem{Brochure translation}
+    {Built a tool that translates marketing brochures and keeps the original layout, so staff review a finished page instead of raw text.}
+  \resumeItem{Portfolio and delivery playbook}
+    {Took over three applications already under way and carried them forward. Turned setup, review and release into a reusable playbook of agent skills, with a dashboard across every project.}
+\resumeItemListEnd
+
+\resumeSubheading
+{Qudelta Studios}{Remote}
+{Lead Engineer \& Software Architect, part-time}{May 2025 -- September 2026}
+\resumeItemListStart
+  \resumeItem{\proj{commerce-platform}{White-label commerce platform: the business}}
+    {Architected a Shopify alternative that runs a brand's whole shop: catalogue, inventory, orders, tax, shipping, discounts, invoices, customer segments and cart recovery. Built the revenue side too, with subscription plans, usage limits and staged payment recovery, and one firm rule: a billing problem never blocks a merchant's checkout.}
+  \resumeItem{White-label commerce platform: the engineering}
+    {Every store runs on its own isolated Cloudflare Worker, database and storage, set up by a control plane with staged releases, canaries and rollback. Plans travel as signed entitlements. AI assistants can run the shop through \textbf{176 admin tools} over MCP, secured with OAuth 2.1. Backed by \textbf{680 automated tests}.}
+  \resumeItem{Members video platform}
+    {Built a private streaming service from upload to playback instead of renting one, with delivery costs an estimated \textbf{99\% lower per hour watched} than a managed video service at list prices.
+    \textit{Pipeline:} multipart uploads to object storage, a queue, and an ffmpeg container that encodes a four-step adaptive HLS ladder from 360p to 1080p.
+    \textit{Playback:} aligned 6-second segments switch quality cleanly, the player buffers only 15 seconds ahead, and 1080p needs about \textbf{85\% less bandwidth} than a typical phone original.
+    \textit{Security:} AES-128 encryption on every segment, keys stored apart from the files, and signed URLs tied to the viewer's session, checked without a database lookup. A copied link plays nothing.}
+  \resumeItem{\proj{booking-agent}{WhatsApp booking agent}}
+    {Sole engineer on an assistant used daily by \textbf{35 businesses}. It answers customers and takes bookings, handling \textbf{95\% of conversations without staff}. A non-technical owner can be set up in \textbf{15 minutes}.}
+  \resumeItem{\proj{hospitality-marketplace}{Hospitality marketplace}}
+    {Built and launched a stays marketplace for a remote Kashmir valley: guests search, book and pay; hosts control rates, availability and payouts; operators handle approvals, refunds and disputes.}
+  \resumeItem{\proj{healthcare-logistics}{Healthcare supply platform}}
+    {Connected clinics, distributors, riders and patients on one system, covering medicine orders, fulfilment, delivery, prescription review and teleconsultation.}
+  \resumeItem{Clinic queue platform}
+    {Built a white-label token system for clinics: reception desk, waiting-room TVs that double as advertising screens, online bookings and silent slip printing, all kept in sync instantly.}
+  \resumeItem{\proj{clinic-lead-pipeline}{Clinic growth pipeline}}
+    {Connected ad clicks to paying patients and fed conversions back to the ad platform, so the clinic can see which spend brings in revenue.}
+  \resumeItem{\proj{work-order-board}{Print-shop order board}}
+    {Runs \textbf{50 internal orders a day}, with every task and update appearing instantly on all worker screens.}
+\resumeItemListEnd
+
+\resumeSubheading
+{Airnguru}{Remote}
+{Backend Developer, contract}{April 2024 -- June 2025}
+\resumeItemListStart
+  \resumeItem{\proj{airline-pricing-pipelines}{Faster airline pricing data}}
+    {Redesigned a core batch process for an airline pricing and revenue-management product, cutting runtime from \textbf{170\,s to 40\,s} with \textbf{99.9\%} pipeline success. Won the company's Passion for Excellence Award, February 2025.}
+  \resumeItem{Growth without bigger machines}
+    {Rebuilt a job designed for 3,000 rows that was receiving 7 million, cutting memory from \textbf{10\,GB to 800\,MB}.}
+  \resumeItem{Data the product could trust}
+    {Stabilised ingestion of \textbf{500K+ rows a day}, removed 500K+ duplicate records and made queries \textbf{45\%} faster.}
+\resumeItemListEnd
+
+\resumeSubheading
+{Kore.ai}{Hyderabad, IN}
+{Associate Software Engineer}{June 2023 -- April 2024}
+\resumeItemListStart
+  \resumeItem{\proj{agent-assist-contact-centers}{Transcription that keeps up with the call}}
+    {Six months into the job, owned the fix that took enterprise call transcription from \textbf{about 10\,s to under 1\,s}, on a design the cloud provider's own team had called the best possible.}
+  \resumeItem{One integration layer for enterprise contact centres}
+    {In a team of two, connected Salesforce, Amazon Connect, Talkdesk and NICE CXone, so human agents pick up with the full AI conversation in front of them. Cut database load by about \textbf{70\%}. Won the Shining Start and Spotlight Awards.}
+\resumeItemListEnd
+
+\resumeSubheading
+{Valor Tutors}{Kashmir, IN}
+{Founder \& CTO}{2020 -- Present}
+\resumeItemListStart
+  \resumeItem{\href{https://valortutors.com/}{\color{link}Tutoring institute}}
+    {Founded an institute for Classes 6 to 12 across the Kashmir Valley, and have led its technology since 2020.}
+\resumeItemListEnd
+
+\resumeSubheading
+{IIT Hyderabad, Office of Career Services}{Hyderabad, IN}
+{Backend Developer, then Technology Team Lead, part-time}{May 2021 -- March 2023}
+\resumeItemListStart
+  \resumeItem{Placement platform}
+    {Built and maintained the institute's placement platform, then led its technical work and releases and mentored junior developers.}
+\resumeItemListEnd
+
+\resumeSubheading
+{Mable.ai, SuperPe \& Samsung R\&D}{Remote / Bengaluru, IN}
+{Software engineering internships}{May 2022 -- May 2023}
+\resumeItemListStart
+  \resumeItem{Automation and data quality}
+    {Automated client onboarding, reconciled tracking data across marketing and commerce platforms, and built APIs, metrics pipelines and developer tools.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section{Open Source}
+\resumeSubHeadingListStart
+\resumeSubItem{\proj{aeo-skills}{aeo-skills}}
+{Agent skills that audit, rewrite and monitor how well AI answer engines can quote a company's pages}
+\resumeSubItem{\proj{nonslop-sidebar}{Nonslop Sidebar}}
+{A skill that teaches AI coding agents to build accessible, usable navigation}
+\resumeSubHeadingListEnd
+
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Indian Institute of Technology Hyderabad}{Hyderabad, IN}
+    {B.Tech in Electrical Engineering and Engineering Science}{2019 -- 2023}
+\resumeSubHeadingListEnd
+
+\section{Capabilities}
+\resumeSubHeadingListStart
+\resumeSubItem{Leadership}
+{Process discovery, scoping, architecture, delivery, code review, mentoring}
+\resumeSubItem{Product engineering}
+{Python, TypeScript, FastAPI, Node.js, React, Next.js, PostgreSQL, PWAs}
+\resumeSubItem{AI and agents}
+{Claude, Gemini, MCP, tool calling, RAG, structured outputs, evals}
+\resumeSubItem{Enterprise and cloud}
+{Azure, Entra ID, Microsoft Graph, Power Automate, AWS, GCP, Cloudflare, Docker}
+\resumeSubHeadingListEnd
+
+\end{document}

@@ -1,0 +1,29 @@
+// The whole site on one Worker: the Astro build as static assets, plus the API.
+//   npx wrangler secret put RESEND_API_KEY
+//   npm run deploy        (builds the site, then uploads dist/ and the Worker)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cybars69",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  // attached by `wrangler deploy` as a Worker custom domain (DNS record and certificate managed by Cloudflare)
+  "routes": [{ "pattern": "arsalan.sh", "custom_domain": true }],
+  "observability": { "enabled": true },
+  // runs before every `wrangler deploy` and `wrangler dev`, so the uploaded assets always match the source
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // everything else is a static file served from the CDN without invoking the Worker
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // the sender's domain (arsalan.sh) must be verified in Resend
+    "MAIL_FROM": "Arsalan's AIssistant <aissistant@arsalan.sh>",
+    "MAIL_TO": "sheikharsalan7222+website@gmail.com"
+  },
+  // 5 contact submissions per minute per client IP
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1069", "simple": { "limit": 5, "period": 60 } }]
+}

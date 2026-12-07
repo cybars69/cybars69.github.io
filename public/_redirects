@@ -1,0 +1,19 @@
+# Old URLs of posts that were merged into bigger ones (read by Workers static assets).
+/blog/the-webhook-returns-200-first /blog/dropping-the-agent-framework/ 301
+/blog/the-webhook-returns-200-first/ /blog/dropping-the-agent-framework/ 301
+/blog/the-webhook-returns-200-first.md /blog/dropping-the-agent-framework.md 301
+/blog/provisioning-a-whatsapp-number-in-six-steps /blog/dropping-the-agent-framework/ 301
+/blog/provisioning-a-whatsapp-number-in-six-steps/ /blog/dropping-the-agent-framework/ 301
+/blog/provisioning-a-whatsapp-number-in-six-steps.md /blog/dropping-the-agent-framework.md 301
+/blog/websocket-pings-blocked-event-loop /blog/streaming-mic-audio-three-attempts/ 301
+/blog/websocket-pings-blocked-event-loop/ /blog/streaming-mic-audio-three-attempts/ 301
+/blog/websocket-pings-blocked-event-loop.md /blog/streaming-mic-audio-three-attempts.md 301
+/blog/presigned-uploads-to-r2 /blog/one-state-machine-for-work-orders/ 301
+/blog/presigned-uploads-to-r2/ /blog/one-state-machine-for-work-orders/ 301
+/blog/presigned-uploads-to-r2.md /blog/one-state-machine-for-work-orders.md 301
+/blog/otp-auth-for-multi-tenant-portals /blog/a-medicine-procurement-platform/ 301
+/blog/otp-auth-for-multi-tenant-portals/ /blog/a-medicine-procurement-platform/ 301
+/blog/otp-auth-for-multi-tenant-portals.md /blog/a-medicine-procurement-platform.md 301
+/blog/observability-outside-the-app-stack /blog/a-medicine-procurement-platform/ 301
+/blog/observability-outside-the-app-stack/ /blog/a-medicine-procurement-platform/ 301
+/blog/observability-outside-the-app-stack.md /blog/a-medicine-procurement-platform.md 301

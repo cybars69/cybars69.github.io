@@ -1,21 +1,51 @@
 ---
-import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import PostRow from '../../components/PostRow.astro';
+import { techNotes } from '../../lib/numbering';
+import { site } from '../../data/site';
 
-const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title));
+const posts = (await techNotes()).map(({ post }) => post).reverse();
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+const tagCount = new Map<string, number>();
+for (const p of posts) for (const t of p.data.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
+const tags = [...tagCount].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([t]) => t);
+const top = tags.slice(0, 10);
+const rest = tags.slice(10).sort((a, b) => a.localeCompare(b));
 ---
 
-<Layout title="Blog - cybars69" description="Notes from Arsalan Sheikh (cybars69)." active="blog">
-  <div class="page-top"></div>
+<Layout title={`Writing · ${site.name}`} description="Arsalan Sheikh on things he built, what broke, and what he'd do differently: backends, integrations, Workers, data pipelines and agents." active="blog">
+  <header class="page-head">
+    <h1>Writing</h1>
+    <p class="lead">Things I built, what broke, and what I’d do differently.</p>
+  </header>
 
-  <div class="col-11 col-md-8 col-lg-6 mx-auto">
-    {posts.map((post) => (
-      <a href={`/blog/${post.id}/`} class="d-block frost glow-border border-even section-card py-4 px-4 my-4 post-link">
-        <div class="tl-when">{post.data.date.toISOString().slice(0, 10)}</div>
-        <h2 class="h4 section-title mb-2">{post.data.title}</h2>
-        <div>{post.data.description}</div>
-        <div class="mt-2">{(post.data.tags ?? []).map((t) => <span class="tag-chip">{t}</span>)}</div>
-      </a>
+  <form class="filters" data-filters hidden aria-label="Filter posts by topic">
+    <button type="reset" class="chip" aria-pressed="true">All</button>
+    {top.map((t) => <label class="chip"><input type="checkbox" name="tag" value={t} /><span>{t}</span></label>)}
+    {rest.length > 0 && (
+      <details class="more">
+        <summary>More topics</summary>
+        <div>{rest.map((t) => <label class="chip"><input type="checkbox" name="tag" value={t} /><span>{t}</span></label>)}</div>
+      </details>
+    )}
+    <p class="count" data-count aria-live="polite"></p>
+  </form>
+
+  <div class="narrow" data-list>
+    {years.map((y) => (
+      <section class="group" data-group aria-labelledby={`y-${y}`}>
+        <h2 id={`y-${y}`}>{y}</h2>
+        <ul class="post-list">
+          {posts.filter((p) => p.data.date.getUTCFullYear() === y).map((p) => <PostRow post={p} data-item data-tag={p.data.tags.join('|')} />)}
+        </ul>
+      </section>
     ))}
   </div>
 </Layout>
+
+<script>
+  import { selector } from '../../scripts/selector';
+  const form = document.querySelector<HTMLFormElement>('[data-filters]');
+  const list = document.querySelector<HTMLElement>('[data-list]');
+  if (form && list) selector(form, list, 'tag');
+</script>

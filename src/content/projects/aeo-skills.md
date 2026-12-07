@@ -2,13 +2,13 @@
 title: "aeo-skills"
 blurb: "Open-source agent skills that audit, rewrite and monitor whether answer engines can extract a clean answer from your pages."
 era: recent
-order: 1
+order: 20
 image: /images/projects/aeo-skills.jpg
 alt: "The AEO score card, showing four weighted dimensions that add up to a 0 to 100 score"
 tags: [Agent Skills, AEO, Schema, Claude Code]
 github: https://github.com/cybars69/aeo-skills
 kind: "Open source"
-featured: true
+featured: false
 readme: true
 ---
 

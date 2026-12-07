@@ -4,7 +4,7 @@ blurb: "Clone the entire structure of index-of.es."
 era: pre-ai
 order: 4
 image: /images/projects/web-cloner.png
-alt: "web cloner Arsalan sheikh cybars69"
+alt: "The web-cloner GitHub repository page, showing its README: Website Cloner"
 tags: [Python, Web scraping]
 github: https://github.com/cybars69/web-cloner
 live: http://index-of.es

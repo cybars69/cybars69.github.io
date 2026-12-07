@@ -1,0 +1,31 @@
+---
+// The pen loop around a handwritten "a". Ink only: it takes the text colour. Use `small` below 40px.
+interface Props {
+  size?: number;
+  variant?: 'full' | 'small';
+}
+const { size = 34, variant = size < 40 ? 'small' : 'full' } = Astro.props;
+---
+
+<svg class="logo" width={size} height={size} viewBox="0 0 120 120" role="img" aria-label="arsalan">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    {variant === 'full' ? (
+      <>
+        <path d="M90.5 28.5 C77 12 46 10 28 26 C10 44 14 80 36 96 C58 110 92 102 104 78 C110 66 108 52 100 42" stroke-width="5" />
+        <path d="M87 26 C76 14 50 13 31 29 C15 47 19 82 41 97 C62 107 93 98 103 73" stroke-width="3" />
+        <path d="M87 25 C70 13 42 16 26 33 C13 52 21 86 45 100" stroke-width="1.8" />
+        <path d="M78 27 L92 30.5 L90 16" stroke-width="5" />
+        <path d="M82 29 L91 30.5" stroke-width="2.5" />
+        <path d="M71 51 C63 40 45 42 43 58 C41 75 59 81 71 66" stroke-width="7" />
+        <path d="M71 45 C71 57 70 70 76 81" stroke-width="7" />
+      </>
+    ) : (
+      <>
+        <path d="M88 27 C70 8 38 10 21 32 C4 58 16 92 44 102 C74 112 104 92 107 62" stroke-width="10" />
+        <path d="M69 30 L90 29 L89 8" stroke-width="10" />
+        <path d="M72 52 C64 40 45 42 43 59 C41 77 60 83 72 67" stroke-width="11" />
+        <path d="M73 45 L75 81" stroke-width="11" />
+      </>
+    )}
+  </g>
+</svg>

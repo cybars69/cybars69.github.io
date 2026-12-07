@@ -1,0 +1,20 @@
+---
+// A post as a row: title, one-line description, date. The title's hit area covers the whole row.
+import type { CollectionEntry } from 'astro:content';
+import { isoDate, shortDate } from '../lib/numbering';
+
+interface Props {
+  [data: `data-${string}`]: unknown;
+  post: CollectionEntry<'blog'>;
+}
+const { post, ...rest } = Astro.props;
+const { title, description, date } = post.data;
+---
+
+<li class="post-row" {...rest}>
+  <div>
+    <h3><a href={`/blog/${post.id}/`}>{title}</a></h3>
+    <p>{description}</p>
+  </div>
+  <time class="label" datetime={isoDate(date)}>{shortDate(date)}</time>
+</li>

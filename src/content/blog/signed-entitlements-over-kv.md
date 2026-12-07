@@ -1,7 +1,7 @@
 ---
 title: "Signed entitlements over KV: Ed25519, a five-step fallback chain, and a document that can only narrow"
 description: "How a store Worker learns what it may do without ever learning what a plan is called, and why every failure path resolves to the shop still selling."
-date: 2026-09-24
+date: 2026-07-31
 tags: [Cloudflare Workers, Cryptography, Multi-tenant, Architecture]
 ---
 
@@ -81,7 +81,7 @@ KV is eventually consistent (about 60 seconds globally) and sits behind the 45 s
 
 This one bites. Because the store sanitises *upward from the restrictive default*, a document that predates a new key resolves that key to its default. So a new entitlement must ship in the **control plane first**. Deploy the store first and every tenant silently narrows, with no error anywhere.
 
-To keep both sides honest, each repository checks in the same `entitlement-matrix.json` fixture and asserts its own definitions against it, including an allowlist of the keys where the default is deliberately narrower than the cheapest plan. That allowlist is checked in both directions, so a stale exemption can't hide a real widening.
+To keep both sides honest, each repository checks in the same `entitlement-matrix.json` fixture and asserts its own definitions against it, including an allowlist of the keys where the default is deliberately narrower than the cheapest plan. That allowlist is checked in both directions, so a stale exemption can't hide an actual widening.
 
 ## What I'd reuse
 

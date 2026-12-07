@@ -2,7 +2,7 @@
 title: "Clinic site and lead pipeline"
 blurb: "A clinic website that publishes an MCP server for AI assistants, and a lead pipeline that connects ad clicks to revenue."
 era: recent
-order: 10
+order: 18
 image: /images/projects/clinic-lead-pipeline.png
 alt: "Diagram: ad click, landing page, lead sheet, purchase event, with MCP server, OpenAPI and llms.txt"
 tags: [MCP, OpenAPI, Attribution, Google Sheets]
@@ -21,7 +21,7 @@ The rules for agents are written into the docs, and they matter more than the en
 - There is **no online calendar**. A successful request means staff will phone the patient, and an agent must never report an appointment as confirmed.
 - Get explicit consent before sending a name, phone number or medical concern.
 - Never invent patient details, because a wrong number means staff cold-call a stranger.
-- One submission per patient, since each one emails and phones real people.
+- One submission per patient, since each one emails and phones people.
 
 ## From click to revenue
 

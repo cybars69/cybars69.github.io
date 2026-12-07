@@ -1,0 +1,27 @@
+---
+// A project as a card. The title is the link; its hit area covers the whole card.
+import type { CollectionEntry } from 'astro:content';
+import Picture from './Picture.astro';
+
+interface Props {
+  [data: `data-${string}`]: unknown;
+  project: CollectionEntry<'projects'>;
+  /** spans two columns, with the image beside the text */
+  large?: boolean;
+  stamp?: string;
+}
+const { project, large = false, stamp, ...rest } = Astro.props;
+const p = project.data;
+---
+
+<article class:list={['card', 'work', { large }]} {...rest}>
+  <div class="work-img">
+    <Picture src={p.image} alt={p.alt ?? ''} sizes={large ? '(min-width: 760px) 600px, 100vw' : '(min-width: 760px) 520px, 100vw'} />
+    {stamp && <span class="stamp">{stamp}</span>}
+  </div>
+  <div class="work-txt">
+    <h3 class="work-title"><a href={`/projects/${project.id}/`}>{p.title}</a></h3>
+    <p>{p.blurb}</p>
+    {p.tags.length > 0 && <ul class="tags" aria-label="Built with">{p.tags.slice(0, 3).map((t) => <li>{t}</li>)}</ul>}
+  </div>
+</article>

@@ -2,7 +2,7 @@
 title: "Billing tracker"
 blurb: "An internal tool for clients, projects, invoices and a small ledger, with dashboards and branded exports for accountants."
 era: recent
-order: 12
+order: 17
 image: /images/projects/billing-tracker.png
 alt: "Diagram: clients, projects, invoices, ledger, reports, exported as PDF, DOCX, XLSX and CSV"
 tags: [FastAPI, React, Reporting]

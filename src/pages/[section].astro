@@ -1,0 +1,26 @@
+---
+// /videos/, built only when src/data/videos.ts has entries.
+import Layout from '../layouts/Layout.astro';
+import { videos } from '../data/videos';
+import { shortDate } from '../lib/numbering';
+import { site } from '../data/site';
+
+export const getStaticPaths = () => (videos.length ? [{ params: { section: 'videos' } }] : []);
+const sorted = [...videos].sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<Layout title={`Videos · ${site.name}`} description="Short videos by Arsalan Sheikh about software and how it's built." active="videos">
+  <header class="page-head"><h1>Videos</h1></header>
+  <ul class="video-grid">
+    {sorted.map((v) => (
+      <li>
+        <a class="video" href={v.href} rel="noreferrer">
+          <img src={v.poster} alt="" width="1080" height="1920" loading="lazy" decoding="async" />
+          <span>{v.title}</span>
+        </a>
+        <p>{v.description}</p>
+        <p class="label">{shortDate(new Date(v.date))} · {v.length}</p>
+      </li>
+    ))}
+  </ul>
+</Layout>

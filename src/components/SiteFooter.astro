@@ -1,0 +1,28 @@
+---
+import Logo from './Logo.astro';
+import { footerLinks } from '../data/nav';
+import { site, socials } from '../data/site';
+
+interface Props {
+  /** this page's Markdown version */
+  twin?: string | null;
+}
+const { twin } = Astro.props;
+const github = socials.find((s) => s.href.includes('github'))!;
+const linkedin = socials.find((s) => s.href.includes('linkedin'))!;
+---
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <a class="brand" href="/" aria-label="arsalan, home"><Logo size={34} variant="small" /><span>arsalan</span></a>
+    <nav aria-label="Footer">
+      <ul>{footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <ul>
+      <li><a href={github.href} rel="me noreferrer">GitHub</a></li>
+      <li><a href={linkedin.href} rel="me noreferrer">LinkedIn</a></li>
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    </ul>
+    {twin && <p class="foot-md">Every page here is also available <a href={twin}>as Markdown</a>.</p>}
+  </div>
+</footer>

@@ -1,0 +1,68 @@
+/* Design tokens. Every colour, font, size and space on the site comes from here. */
+
+@font-face { font-family: 'Geist'; src: url('/fonts/geist/geist-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('/fonts/geist/geist-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Shantell Sans'; src: url('/fonts/geist/shantell-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #F6F3EA;      /* page */
+  --paper-2: #EDE8DA;    /* quiet panels */
+  --card: #FFFFFF;       /* cards that lift */
+  --ink: #1B1A17;        /* text, drawn lines */
+  --ink-2: #55524A;      /* secondary text */
+  --line: #8A8577;       /* input and control borders */
+  --line-soft: #D9D3C3;  /* dividers only */
+  --marker: #F5D547;     /* "this is the point". Never text on paper */
+  --on-marker: #1B1A17;  /* text on marker, both themes */
+  --marker-edge: #D8BB35;
+  --red: #D9402B;        /* reviewer's pen: shapes, and lettering of 24px or more */
+  --red-text: #B8321F;   /* the same pen, small words */
+  --note: var(--red-text);
+  --code-bg: #141310;
+  --code-ink: #EFEBE0;
+  --code-muted: #B5B0A2;
+
+  --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --hand: 'Shantell Sans', 'Comic Sans MS', cursive;
+
+  --fs-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  --fs-h2: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  --fs-h3: 1.3125rem;
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-label: 0.78125rem;
+  --fs-code: 0.90625rem;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  --page: 1120px;
+  --read: 680px;
+  --gutter: clamp(20px, 4vw, 32px);
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px;
+
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-place: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141310; --paper-2: #211F1A; --card: #211F1A;
+    --ink: #EFEBE0; --ink-2: #B5B0A2; --line: #8F8A7C; --line-soft: #3A372F;
+    --red-text: #FF7A63; --note: var(--marker);
+    --code-bg: #211F1A;
+  }
+}
+
+/* paper is paper: always the light palette */
+@media print {
+  :root {
+    --paper: #FFFFFF; --paper-2: #FFFFFF; --card: #FFFFFF; --ink: #1B1A17; --ink-2: #55524A;
+    --line: #8A8577; --line-soft: #D9D3C3; --red-text: #B8321F; --code-bg: #FFFFFF; --code-ink: #1B1A17; --code-muted: #55524A;
+    color-scheme: light;
+  }
+}

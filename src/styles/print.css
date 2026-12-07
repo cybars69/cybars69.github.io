@@ -1,0 +1,37 @@
+/* Print: the content, and nothing to click. */
+@media print {
+  @page { size: A4; margin: 11mm 14mm; }
+  html { font-size: 10pt; }
+  .site-head, .site-foot, .skip, .filters, .form, .btn-row, .resume, .back, .toc, .pager, .copy, .no-print, .note, .sticky, .holds, .code button { display: none !important; }
+  main { max-width: none; padding: 0; }
+  .hl { background: none !important; color: inherit !important; }
+  .js .result del[data-draw] svg { clip-path: none; }
+  .print-only { display: block; }
+  .label, .when { font-size: 7.5pt !important; }
+  .when { white-space: nowrap; }
+  .print-name { font-size: 22pt !important; font-weight: 700; letter-spacing: -.03em; margin: 0 0 4pt; }
+  .jobs .role { margin: 1pt 0 2pt; }
+  .group > h2 { margin-bottom: 5pt; }
+  .skills { margin: 0; }
+  .jobs ul li, .skills > div { break-inside: avoid; }
+  .jobs .role { break-after: avoid; }
+  .about-text p { margin-bottom: 4pt; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 14pt; }
+  h3, .about-text p:first-child { font-size: 11pt; }
+  p, li, dd, td, .jobs ul, .skills dd { font-size: 9pt !important; line-height: 1.35; }
+  .page-head, .art-head { padding: 0 0 12pt; }
+  .group, .block { margin-bottom: 6pt; }
+  .about-head { grid-template-columns: minmax(0, 1fr) 24mm; gap: 8mm; }
+  .about-text, .jobs ul, .prose > *, .art-main { max-width: none; }
+  .jobs > li { grid-template-columns: 36mm minmax(0, 1fr); padding: 4pt 0; }
+  .jobs ul li { margin-bottom: 2pt; }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3pt 8mm; }
+  .tbl { overflow: visible; }
+  .tbl td, .tbl th { padding-block: 3pt; }
+  .prose .code { border: 1px solid var(--line); }
+  .prose pre { white-space: pre-wrap; }
+  h2, h3 { break-after: avoid; }
+  figure, tr, .card { break-inside: avoid; }
+  main a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 0.85em; color: var(--ink-2); overflow-wrap: anywhere; }
+}

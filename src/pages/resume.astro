@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, socials } from '../data/site';
+import { parseResume, toHtml } from '../lib/resume';
+import tex from '../../resume/Arsalan_Sheikh-Resume.tex?raw';
+
+const sections = parseResume(tex);
+const id = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+
+<Layout title={`Résumé · ${site.name}`} description="Arsalan Sheikh's résumé: forward deployed engineer at Gruve, embedded at Bio-Rad. Projects and results from every role, and a PDF to download." active="about">
+  <header class="page-head">
+    <h1>{site.fullName}</h1>
+    <p class="lead">Software engineer, forward deployed. {site.location}, India.</p>
+    <p class="resume"><a class="btn primary" href={site.resume} download>Download PDF</a> <span>Updated {site.resumeUpdated}. Links below open in a new tab.</span></p>
+    <p class="cv-contact"><a href={`mailto:${site.email}`}>{site.email}</a>{socials.map((s) => <> · <a href={s.href} target="_blank" rel="me noopener">{s.label}</a></>)}</p>
+  </header>
+
+  {sections.map((s) => (
+    <section class="group" id={id(s.title)} aria-labelledby={`h-${id(s.title)}`}>
+      <h2 id={`h-${id(s.title)}`}>{s.title}</h2>
+      {s.text && <p class="cv-summary" set:html={toHtml(s.text)} />}
+      {s.roles.length > 0 && (
+        <ol class="jobs">
+          {s.roles.map((r) => (
+            <li>
+              <p class="label when" set:html={toHtml(r.when)} />
+              <div>
+                <h3 set:html={toHtml(r.org)} />
+                <p class="role"><Fragment set:html={toHtml(r.role)} /> · <Fragment set:html={toHtml(r.where)} /></p>
+                {r.items.length > 0 && <ul>{r.items.map((i) => <li><strong set:html={toHtml(i.title)} />: <Fragment set:html={toHtml(i.text)} /></li>)}</ul>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+      {s.items.length > 0 && <dl class="skills">{s.items.map((i) => <div><dt set:html={toHtml(i.title)} /><dd set:html={toHtml(i.text)} /></div>)}</dl>}
+    </section>
+  ))}
+</Layout>

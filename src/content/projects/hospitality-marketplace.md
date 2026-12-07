@@ -2,7 +2,7 @@
 title: "Hospitality marketplace"
 blurb: "A stays marketplace for a remote valley in Kashmir: search, booking, payments, payouts, and separate customer, merchant and admin apps."
 era: recent
-order: 5
+order: 13
 image: /images/projects/hospitality-marketplace.png
 alt: "Diagram: search, quote, pay, booking, payout, with merchant PWA, inventory, calendar sync and admin"
 tags: [Next.js, FastAPI, PostgreSQL, PWA]
@@ -27,11 +27,11 @@ All three sit on one FastAPI and PostgreSQL backend with around 150 endpoints ac
 - **Configurable cancellation and refund rules**, so a host's policy is data rather than code.
 - **Provider abstractions.** Payments, payouts, SMS and search sit behind interfaces, so a provider can change without rewriting business logic.
 
-## Auditing it like a real OTA
+<h2 id="auditing-it-like-a-real-ota">Auditing it like an online travel agency</h2>
 
 Before launch I audited the platform against what an online travel agency needs. It was strong on supply, demand and operations, and weak on distribution: no channel manager mapping, incomplete restriction modelling (closed-to-arrival, min and max stay, stop-sell), no booking amendment flow. Writing that gap list down made the launch plan honest.
 
-It launched in 2026 and receives live traffic.
+It launched in 2026 and is in use.
 
 ## Stack
 

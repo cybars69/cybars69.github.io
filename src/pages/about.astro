@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Picture from '../components/Picture.astro';
+import { site, about, experience, education, skills, benchmarks } from '../data/site';
+---
+
+<Layout title={`About & résumé · ${site.name}`} description="Arsalan Sheikh, software engineer from Kashmir: experience, measured results, what he works with, and his résumé as a PDF." active="about">
+  <header class="page-head about-head">
+    <div>
+      <p class="print-only print-name">{site.name}</p>
+      <h1 class="no-print">About</h1>
+      <p class="resume"><a class="btn primary" href="/resume/">Read my résumé</a> <a class="btn" href={site.resume} download>Download PDF</a> <span>Updated {site.resumeUpdated}</span></p>
+      <div class="about-text">{about.map((p) => <p>{p}</p>)}</div>
+      <p class="print-only">{site.email} · {new URL(site.url).host}</p>
+    </div>
+    <Picture src={site.image} alt="Arsalan Sheikh" loading="eager" sizes="(min-width: 760px) 300px, 200px" class="photo" />
+  </header>
+
+  <section class="group" id="results" aria-labelledby="h-results">
+    <h2 id="h-results">Results</h2>
+    <div class="tbl results-tbl" role="region" aria-labelledby="h-results" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">What</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Where</th></tr></thead>
+        <tbody>
+          {benchmarks.map((b) => (
+            <tr>
+              <td>{b.what}</td>
+              <td class="nowrap">{b.before ?? <span class="sr-only">not measured</span>}</td>
+              <td class="nowrap"><strong>{b.after}</strong></td>
+              <td class="nowrap">{b.where}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="group" id="experience" aria-labelledby="h-experience">
+    <h2 id="h-experience">Experience</h2>
+    <ol class="jobs">
+      {experience.map((e) => (
+        <li>
+          <p class="label when">{e.when}</p>
+          <div>
+            <h3>{e.org}</h3>
+            <p class="role">{e.role} · {e.where}</p>
+            <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+            {e.awards?.map((a) => <span class="note" aria-hidden="true">{a}</span>)}
+          </div>
+        </li>
+      ))}
+      <li>
+        <p class="label when">{education.when}</p>
+        <div>
+          <h3>{education.school}</h3>
+          <p class="role">{education.degree}</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="group" id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills">What I work with</h2>
+    <dl class="skills">
+      {skills.map((g) => <div><dt>{g.title}</dt><dd>{g.items.join(', ')}</dd></div>)}
+    </dl>
+    <p class="no-print"><a href="/tools/">Tools I use</a> says what each one was for.</p>
+  </section>
+</Layout>

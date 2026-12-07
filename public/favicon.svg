@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="arsalan">
+<style>.bg{fill:#F6F3EA}.ink{stroke:#1B1A17}@media (prefers-color-scheme:dark){.bg{fill:#141310}.ink{stroke:#EFEBE0}}</style>
+<rect class="bg" width="120" height="120" rx="22"/>
+<g class="ink" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 6) scale(.9)">
+<path d="M88 27 C70 8 38 10 21 32 C4 58 16 92 44 102 C74 112 104 92 107 62" stroke-width="10"/>
+<path d="M69 30 L90 29 L89 8" stroke-width="10"/>
+<path d="M72 52 C64 40 45 42 43 59 C41 77 60 83 72 67" stroke-width="11"/>
+<path d="M73 45 L75 81" stroke-width="11"/>
+</g>
+</svg>

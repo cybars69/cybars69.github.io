@@ -1,0 +1,63 @@
+---
+// The hero figure: requests → queue → worker A / worker B → done, and the visitor can break a worker.
+// Text stays visible throughout; only lines draw in. Without JavaScript it's a finished, static diagram.
+// src/scripts/holds-up/queue.ts holds the rules (and the test); view.ts moves the dots.
+const box = (x: number, y: number, w: number, h: number) => ({ x, y, width: w, height: h, rx: 10, pathLength: 1 });
+---
+
+<figure class="holds" data-holds>
+  <div class="holds-stage">
+    <svg viewBox="0 0 400 424" role="img" aria-labelledby="holds-t">
+      <title id="holds-t">Diagram: requests go into a queue. Worker A and worker B take jobs from the queue, and finished jobs go to done.</title>
+      <g class="ln">
+        <rect {...box(130, 8, 140, 48)} style="--d: 0s" />
+        <path data-way="in" d="M200 59 C202 74 198 88 200 103" pathLength="1" style="--d: .12s" />
+        <path d="M192 94 L200 104 L208 94" pathLength="1" style="--d: .3s" />
+        <rect class="hot" {...box(50, 109, 300, 78)} style="--d: .3s" />
+        <path data-way="to0" d="M140 190 C138 208 108 212 102 232" pathLength="1" style="--d: .52s" />
+        <path d="M96 221 L101 233 L112 226" pathLength="1" style="--d: .7s" />
+        <path data-way="to1" d="M260 190 C262 208 292 212 298 232" pathLength="1" style="--d: .52s" />
+        <path d="M288 226 L299 233 L304 221" pathLength="1" style="--d: .7s" />
+        <rect {...box(24, 238, 152, 66)} style="--d: .62s" />
+        <rect {...box(224, 238, 152, 66)} style="--d: .66s" />
+        <path data-way="from0" d="M102 307 C106 330 160 330 168 353" pathLength="1" style="--d: .84s" />
+        <path d="M157 346 L169 354 L173 341" pathLength="1" style="--d: 1s" />
+        <path data-way="from1" d="M278 307 C274 330 240 330 232 353" pathLength="1" style="--d: .84s" />
+        <path d="M227 341 L231 354 L243 346" pathLength="1" style="--d: 1s" />
+        <rect {...box(130, 359, 140, 56)} style="--d: .94s" />
+      </g>
+      <g class="tx">
+        <text x="200" y="37">requests</text>
+        <text x="200" y="136" class="on-hot">queue</text>
+        <text x="200" y="392" data-done>done</text>
+        <g data-worker="0">
+          <text x="100" y="268">worker A</text>
+          <path class="strike" pathLength="1" d="M16 290 C60 276 120 272 184 250" />
+        </g>
+        <g data-worker="1">
+          <text x="300" y="268">worker B</text>
+          <path class="strike" pathLength="1" d="M216 290 C260 276 320 272 384 250" />
+        </g>
+      </g>
+      <g class="jobs" data-jobs>
+        <circle cx="140" cy="163" r="7" /><circle cx="164" cy="163" r="7" /><circle cx="188" cy="163" r="7" /><circle cx="212" cy="163" r="7" />
+      </g>
+      <g class="pen needs-js" data-pen>
+        <path d="M352 352 C362 342 362 328 354 314" pathLength="1" style="--d: 1.15s" />
+        <path d="M348 323 L353 312 L363 319" pathLength="1" style="--d: 1.3s" />
+      </g>
+    </svg>
+    <span class="note needs-js" aria-hidden="true" data-note>{'go on,\nbreak one'}</span>
+    <button type="button" class="holds-btn needs-js" style="left: 6%" aria-label="Break worker A" data-btn></button>
+    <button type="button" class="holds-btn needs-js" style="left: 56%" aria-label="Break worker B" data-btn></button>
+  </div>
+  <figcaption>A sketch of how I build job queues: work that fails goes back in line.</figcaption>
+  <button type="button" class="holds-pause" data-pause>Pause</button>
+  <p class="sr-only" aria-live="polite" data-say></p>
+</figure>
+
+<script>
+  import { start } from '../scripts/holds-up/view';
+  const figure = document.querySelector<HTMLElement>('[data-holds]');
+  if (figure) start(figure);
+</script>

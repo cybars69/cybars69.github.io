@@ -1,7 +1,7 @@
 ---
 title: "The control-plane seam: idempotent usage snapshots, an event outbox and HMAC commands"
 description: "How a per-tenant Worker and a central control plane talk to each other safely over unreliable networks, with no queue infrastructure."
-date: 2026-09-24
+date: 2026-07-30
 tags: [Architecture, Cloudflare Workers, Idempotency, Security]
 ---
 
@@ -42,7 +42,7 @@ write event  ->  outbox (deduped on dedupeKey)  ->  hourly POST  ->  2xx? mark d
                                                               \-> otherwise attempts++, retry next hour
 ```
 
-The receiver treats `id` and `dedupeKey` as idempotency keys. Milestones are detected by scanning current state on the cron rather than by hooks in every code path, so `occurredAt` is accurate to within an hour. That is plenty for activation tracking, and it would be the wrong tool for a real-time trigger. Knowing what a mechanism is *not* for is part of the design.
+The receiver treats `id` and `dedupeKey` as idempotency keys. Milestones are detected by scanning current state on the cron rather than by hooks in every code path, so `occurredAt` is accurate to within an hour. That is plenty for activation tracking, and it would be the wrong tool for an instant trigger. Knowing what a mechanism is *not* for is part of the design.
 
 ## Commands: HMAC with a replay guard
 

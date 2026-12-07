@@ -37,6 +37,9 @@ for (const { slug, repo, dir } of skills) {
     return `https://github.com/${repo}/${kind}/main/${clean.replace(/\/$/, '')}`;
   };
 
+  // the star-history chart is a third-party image that refuses hotlinking (403), so it renders broken here
+  md = md.replace(/^## Star history\n[\s\S]*?(?=^## |(?![\s\S]))/m, '');
+
   // markdown links and images: ](url) or ](url "title")
   md = md.replace(/(\]\()([^)\s]+)((?:\s+"[^"]*")?\))/g, (_, a, url, c) => `${a}${resolve(url)}${c}`);
   // raw HTML attributes

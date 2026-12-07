@@ -1,11 +1,11 @@
 {
   "linkset": [
     {
-      "anchor": "https://cybars69.github.io/.well-known/api-catalog",
-      "describedby": [{ "href": "https://cybars69.github.io/llms.txt", "type": "text/markdown" }],
+      "anchor": "https://arsalan.sh/.well-known/api-catalog",
+      "describedby": [{ "href": "https://arsalan.sh/llms.txt", "type": "text/markdown" }],
       "item": [
-        { "href": "https://cybars69.github.io/sitemap.xml" },
-        { "href": "https://cybars69.github.io/llms.txt" }
+        { "href": "https://arsalan.sh/sitemap.xml" },
+        { "href": "https://arsalan.sh/llms.txt" }
       ]
     }
   ]

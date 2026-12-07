@@ -1,56 +1,85 @@
 ---
-import Nav from '../components/Nav.astro';
-import '../styles/index.css';
-import { site } from '../data/site';
+import '../styles/site.css';
+import '../styles/print.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import type { PageKey } from '../data/nav';
+import { site, ogImage as ogDefault } from '../data/site';
 import { twinPath } from '../lib/markdown';
 
 interface Props {
   title: string;
   description?: string;
-  active: 'home' | 'tools' | 'blog' | 'projects' | 'links' | 'contact';
-  jsonLd?: object;
+  /** the menu section this page belongs to */
+  active?: PageKey;
+  jsonLd?: object | object[];
   ogImage?: string;
+  ogType?: 'website' | 'article';
 }
-const { title, description = site.description, active, jsonLd, ogImage: ogImageProp } = Astro.props;
+const { title, description = site.description, active, jsonLd, ogImage: ogImageProp, ogType = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const twin = twinPath(Astro.url.pathname);
-const ogImage = ogImageProp ?? new URL(site.image, site.url).href;
+const ogImage = ogImageProp ?? new URL(ogDefault.src, site.url).href;
+const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.ico" />
-    <!-- Agent discovery. Static-only site: no response headers or content negotiation, so the same relations
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#F6F3EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141310" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href="/fonts/geist/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Agent discovery. Static pages: no response headers or content negotiation, so the same relations
          are advertised here, and every route has a build-time Markdown twin at <route>.md. -->
     {twin && <link rel="alternate" type="text/markdown" href={twin} title="Markdown version of this page" />}
     <link rel="api-catalog" href="/.well-known/api-catalog" />
     <link rel="describedby" type="text/markdown" href="/llms.txt" title="llms.txt" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="cybars69" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    {!ogImageProp && <meta property="og:image:width" content="1200" />}
+    {!ogImageProp && <meta property="og:image:height" content="630" />}
+    {!ogImageProp && <meta property="og:image:alt" content={ogDefault.alt} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <script src="https://code.jquery.com/jquery-3.6.0.js" integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk=" crossorigin="anonymous" is:inline></script>
-    <script src="https://kit.fontawesome.com/fd0871e9e0.js" crossorigin="anonymous" is:inline></script>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous" is:inline></script>
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <slot name="head" />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {ldBlocks.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
   </head>
 
   <body>
-    <Nav active={active} />
-    <slot />
+    {/* Cloudflare's Email Obfuscation skips this region. The address is public anyway, and the decoder it injects
+        throws on every <a> inside an SVG (their href is not a string). */}
+    <Fragment set:html="<!--email_off-->" />
+    <a class="skip" href="#main">Skip to content</a>
+    <SiteHeader active={active} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter twin={twin} />
+
+    <script>
+      // Hand marks draw once, the first time they come into view. Only marks wait for this; text never does.
+      const marks = document.querySelectorAll('[data-draw]');
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -10% 0px' });
+      marks.forEach((m) => io.observe(m));
+    </script>
+    <Fragment set:html="<!--/email_off-->" />
   </body>
 </html>

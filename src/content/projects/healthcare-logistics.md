@@ -2,12 +2,11 @@
 title: "Healthcare supply platform"
 blurb: "Portals for clinics, distributors and riders plus a patient mobile app, on one backend with tenant-scoped access and its own observability stack."
 era: recent
-order: 8
+order: 6
 image: /images/projects/healthcare-logistics.png
 alt: "Diagram: clinic, distributor, rider and patient app, with RBAC plus tenant scope and a Grafana, Loki and Prometheus stack"
 tags: [FastAPI, React Native, RBAC, Observability]
 kind: "Client work · anonymized"
-featured: false
 ---
 
 A platform that moves medicine and appointments through a healthcare supply chain: clinics order, distributors fulfil, riders deliver, and a patient app lets people order medicines and book teleconsultations or in-person visits.
@@ -34,5 +33,4 @@ Python, FastAPI, SQL migrations, React Native, Docker, Nginx, Grafana, Loki, Pro
 
 ## Deep dives
 
-- [OTP login, refresh-token families and three layers of access](/blog/otp-auth-for-multi-tenant-portals/)
-- [Observability that lives outside the app stack](/blog/observability-outside-the-app-stack/)
+- [A medicine procurement platform](/blog/a-medicine-procurement-platform/): identity across portals, challenge-based OTP, priority routing, append-only ledgers and the observability stack.
