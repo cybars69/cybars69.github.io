@@ -18,9 +18,9 @@ readme: true
 
 # Nonslop Sidebar
 
-### The UX-first sidebar navigation skill for AI coding agents
+### A sidebar navigation skill for AI coding agents
 
-Design accessible, responsive, and genuinely usable sidebars for SaaS dashboards, web apps, admin panels, internal portals, public websites, and native Apple applications.
+Teaches an agent to design sidebars people can find their way around: in dashboards, admin panels, internal portals, public websites and native Apple apps, on any screen, with a keyboard or a screen reader.
 
 [![GitHub stars](https://img.shields.io/github/stars/cybars69/nonslop-sidebar?style=for-the-badge&logo=github&label=Stars&color=F4B942)](https://github.com/cybars69/nonslop-sidebar/stargazers)
 [![MIT License](https://img.shields.io/github/license/cybars69/nonslop-sidebar?style=for-the-badge&color=4C956C)](https://github.com/cybars69/nonslop-sidebar/tree/main/LICENSE)
@@ -47,7 +47,7 @@ npx skills add cybars69/nonslop-sidebar --skill nonslop-sidebar
 
 **Nonslop Sidebar is an open-source sidebar UX skill for AI coding agents.** It teaches Codex, Claude Code, Cursor, and compatible agents how to design, audit, and improve sidebar navigation using information architecture, usability, accessibility, responsive behavior, and platform conventions.
 
-Most sidebar guidance starts with component styling. Nonslop Sidebar starts with the questions that determine whether navigation actually works:
+Most sidebar guidance starts with component styling. Nonslop Sidebar starts with whether the navigation works:
 
 - Can people immediately tell where they are?
 - Do labels match the user's language and mental model?
@@ -56,13 +56,11 @@ Most sidebar guidance starts with component styling. Nonslop Sidebar starts with
 - Can keyboard, touch, screen-reader, zoom, and right-to-left users navigate it?
 - Does the mobile pattern fit an internal application or a public-facing product?
 
-The result is a practical framework for sidebar navigation design—not another collection of attractive but context-free UI rules.
-
 ## Sidebar UX redesign: from feature list to clear wayfinding
 
 <p align="center">
   <strong>Same product. Same destination. A navigation model users can scan.</strong><br />
-  <sub>A real sidebar redesign shown with matching 30% screen crops.</sub>
+  <sub>A sidebar redesign from a production app, shown with matching 30% screen crops.</sub>
 </p>
 
 <table align="center">
@@ -90,7 +88,7 @@ The result is a practical framework for sidebar navigation design—not another 
   </tr>
 </table>
 
-> **What changed:** Related destinations became recognizable groups, expandable areas now communicate depth, labels remain visible, the current location is unmistakable, and lower-priority content no longer competes with primary tasks.
+> **What changed:** related destinations became named groups, expandable areas show that there's more inside, labels stay visible, the current page is clearly marked, and less-used pages sit below the main tasks.
 
 ## Install the sidebar UX skill
 
@@ -163,8 +161,6 @@ Nonslop Sidebar guides an agent through a UX-first sequence:
 6. **Adapt across screen sizes.** Preserve access and orientation while choosing the right compact navigation model.
 7. **Validate with realistic tasks.** Test real content, localization, keyboard use, zoom, assistive technology, and narrow windows.
 
-> **Structure first. Orientation always. Styling only when it improves use.**
-
 ## Responsive sidebar and mobile navigation rules
 
 The skill does not rely on one universal breakpoint. Compact behavior begins when the sidebar and the primary task can no longer coexist usefully.
@@ -174,7 +170,7 @@ The skill does not rely on one universal breakpoint. Compact behavior begins whe
 | **Internal portal or application** | Show the **3–5 most important and most frequently used destinations** in a persistent bottom bar. Keep the complete navigation in an openable side drawer. |
 | **Public-facing product** | Put the complete navigation in an openable side drawer. **Do not add bottom navigation.** |
 
-For internal portals, the bottom bar is a prioritized subset of the drawer—not a second competing information architecture. Labels, order, destination identity, and active state remain consistent.
+For internal portals, the bottom bar is a subset of the drawer, in the same order and with the same names. Labels, order, destination identity, and active state remain consistent.
 
 ## Core sidebar UX principles
 
@@ -187,7 +183,7 @@ For internal portals, the bottom bar is a prioritized subset of the drawer—not
 - **Protect critical actions.** Do not place the only instance of a critical action at the bottom edge or inside a contextual menu.
 - **Test widths with real content.** Rough web ranges are useful starting points, not universal requirements.
 - **Respect native platforms.** Current platform conventions override generic web heuristics.
-- **Validate behavior, not preference.** Measure findability, task completion, wrong turns, recovery, and orientation.
+- **Test what people do, not what they prefer.** Measure findability, task completion, wrong turns, recovery, and orientation.
 
 ## What is included?
 
@@ -222,7 +218,7 @@ nonslop-sidebar/
 - Frontend engineers implementing accessible sidebar components
 - Design-system teams documenting navigation behavior
 - SaaS, dashboard, CRM, ERP, admin-panel, and internal-tool teams
-- AI coding-agent users who want stronger UX reasoning before UI implementation
+- Anyone using a coding agent who wants the navigation thought through before it's built
 
 The skill is framework-agnostic. Its decisions can be applied to React, Next.js, Vue, Svelte, Angular, native Apple apps, or any other interface stack.
 
@@ -268,7 +264,7 @@ Yes. It covers semantic navigation, links and buttons, current-page state, discl
 
 ### Does the skill design the visual UI?
 
-Only where UI decisions protect the user experience. The primary focus is information architecture, findability, orientation, behavior, accessibility, and validation—not decorative styling.
+Only where UI decisions protect the user experience. The primary focus is information architecture, findability, orientation, behavior, accessibility and validation. It leaves decorative styling to you.
 
 ### Can I use it with Codex, Claude Code, and Cursor?
 
@@ -299,8 +295,6 @@ If this sidebar UX skill supports published research, writing, or a public desig
 External articles, platform documentation, product names, and trademarks remain the property of their respective owners. See [`THIRD_PARTY_NOTICES.md`](https://github.com/cybars69/nonslop-sidebar/blob/main/THIRD_PARTY_NOTICES.md).
 
 <div align="center">
-
-**Build navigation people understand before they have to think about it.**
 
 If Nonslop Sidebar improves your product, consider leaving a ⭐.
 

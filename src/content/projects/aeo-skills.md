@@ -14,18 +14,18 @@ readme: true
 
 <!-- Synced verbatim from cybars69/aeo-skills/README.md by scripts/sync-skill-readmes.mjs. Edit the README, then run `npm run sync:skills`. -->
 
-# aeo-skills — Make Your Pages the Answer
+# aeo-skills: make your pages the answer
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Agent Skills](https://img.shields.io/badge/AgentSkills-compatible-blueviolet)](https://agentskills.io)
 
-**People are not clicking ten blue links. They are asking ChatGPT, Gemini, Perplexity, Claude, and Google AI Overviews a question and taking the first clean answer.**
+More people now ask ChatGPT, Gemini, Perplexity, Claude or Google's AI Overviews a question and take the first clean answer.
 
-aeo-skills is an open-source Agent Skill suite that audits, rewrites, and monitors whether answer engines can extract a complete, trusted answer from your pages. It tells you what blocks featured snippets, AI Overviews, People Also Ask, and assistant replies — then generates the fixes.
+aeo-skills is a set of open-source Agent Skills that audits, rewrites and monitors whether those answer engines can lift a complete answer from your pages. It reports what blocks featured snippets, AI Overviews, People Also Ask and assistant replies, then writes the fixes.
 
 Compatible with [Claude Code](https://docs.anthropic.com/en/docs/claude-code), OpenCode, OpenClaw, Codex CLI, Cursor, GitHub Copilot, and any [AgentSkills](https://agentskills.io)-compatible agent.
 
-**You do not need your own website to publish or install this.** Agents install from GitHub. Google and AI crawlers get a free homepage at [cybars69.github.io/aeo-skills](https://cybars69.github.io/aeo-skills/) after GitHub Pages is enabled.
+Agents install it straight from GitHub.
 
 ---
 
@@ -38,15 +38,15 @@ Compatible with [Claude Code](https://docs.anthropic.com/en/docs/claude-code), O
 | Failure mode | Buried answers, hedge language, mismatched schema, stale claims | Blocked crawlers, weak entity, no `llms.txt` |
 | Win condition | Direct-answer ownership | Citation share |
 
-Use both. They measure different things.
+They measure different things, so use both.
 
 ---
 
-## Why it matters
+## The evidence behind the score
 
-Traditional SEO tools measure rankings and backlinks. Answer engines select **passages**: a 40–60 word definition, a numbered procedure, a comparison table, a dated statistic with a source.
+SEO tools measure rankings and backlinks. Answer engines select **passages**: a 40–60 word definition, a numbered procedure, a comparison table, a dated statistic with a source.
 
-Published research and platform docs that this scoring model uses:
+The scoring model draws on these studies and platform docs:
 
 | Signal | Why it is in the model | Source class |
 |--------|------------------------|--------------|
@@ -56,7 +56,7 @@ Published research and platform docs that this scoring model uses:
 | `nosnippet` / `max-snippet:0` | Blocks snippet and many answer-card uses | [Google robots meta tags](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag) |
 | FAQ rich results | Restricted to a small set of site types in Google Search; FAQ **content + JSON-LD** still matters for other answer surfaces | [Google Search Central FAQ change](https://developers.google.com/search/blog/2023/08/howto-faq-changes) |
 
-Practitioner heuristics (18-token extractable claims, 30–50 word FAQ answers) are labeled as heuristics in the scoring guide. Do not treat them as peer-reviewed constants.
+Practitioner rules of thumb (18-token extractable claims, 30–50 word FAQ answers) are labelled as heuristics in the scoring guide, not presented as research findings.
 
 ---
 
@@ -102,7 +102,7 @@ AEO = Extractability×0.35 + Question Coverage×0.25 + Answer Schema×0.20 + Evi
 
 A **Snippet Eligibility Gate** sits outside the formula. If Googlebot is blocked, the page is `noindex`, or `nosnippet` / `max-snippet:0` is set, other scores have limited practical value until that gate is fixed.
 
-Every audit also returns **Agent Readiness (0–100)** — crawl policy, `Accept: text/markdown`, API catalog, A2A, MCP, OAuth, `auth.md`. It is **not** averaged into AEO. A brochure site can be strong AEO and weak Agent Readiness.
+Every audit also returns **Agent Readiness (0–100)**: crawl policy, `Accept: text/markdown`, API catalog, A2A, MCP, OAuth, `auth.md`. It is **not** averaged into AEO. A brochure site can be strong AEO and weak Agent Readiness.
 
 Full rubric: [`skills/aeo-audit/references/scoring-guide.md`](https://github.com/cybars69/aeo-skills/blob/main/skills/aeo-audit/references/scoring-guide.md) · Agent checks: [`skills/aeo-audit/references/agent-readiness.md`](https://github.com/cybars69/aeo-skills/blob/main/skills/aeo-audit/references/agent-readiness.md)
 
@@ -150,9 +150,9 @@ In other agents, describe the task naturally: "Run an AEO audit on https://examp
 
 ---
 
-## Publish and discovery (no custom domain)
+## Publish and discovery
 
-This suite is distributed as a **public GitHub repository**. That is what `npx skills add` and `gh skill install` read. A custom domain is optional.
+The suite is distributed as a **public GitHub repository**, which is what `npx skills add` and `gh skill install` read.
 
 | Surface | What to do | URL after publish |
 |---------|------------|-------------------|
@@ -166,14 +166,13 @@ RFC 8615 `/.well-known/` is defined at the **origin root**. Project Pages live a
 
 ### First-time publish
 
-1. `gh auth login` (this machine’s GitHub token is currently invalid).
-2. Commit and `git push -u origin main`.
-3. GitHub → repo → **Settings → Pages** → Deploy from branch `main`, folder `/docs`.
-4. **About** → Topics: `agent-skills`, `aeo`, `answer-engine-optimization`, `ai-overviews`, `schema-markup`, `llms-txt`.
-5. About → Website: `https://cybars69.github.io/aeo-skills/`.
-6. After Pages is live, submit that URL in [Google Search Console](https://search.google.com/search-console) (URL prefix `https://cybars69.github.io/aeo-skills/`). Bing Webmaster Tools the same.
+1. Push to `main`.
+2. GitHub → repo → **Settings → Pages** → Deploy from branch `main`, folder `/docs`.
+3. **About** → Topics: `agent-skills`, `aeo`, `answer-engine-optimization`, `ai-overviews`, `schema-markup`, `llms-txt`.
+4. About → Website: `https://cybars69.github.io/aeo-skills/`.
+5. After Pages is live, submit that URL in [Google Search Console](https://search.google.com/search-console) (URL prefix `https://cybars69.github.io/aeo-skills/`). Bing Webmaster Tools the same.
 
-Do not expect day-one rankings. Public GitHub + Pages + a factual README is the discoverability stack you can run without buying a domain.
+Rankings take time. A public repo, a Pages site and a factual README are what you can run without buying a domain.
 
 ---
 
@@ -181,7 +180,7 @@ Do not expect day-one rankings. Public GitHub + Pages + a factual README is the 
 
 **Answer Engine Optimization** is the practice of structuring pages so answer engines can select a passage as the answer: featured snippets, AI Overviews, People Also Ask, and voice/assistant responses.
 
-It is not keyword density. It is passage quality, question ownership, structured answers, and evidence.
+It depends on passage quality, question ownership, structured answers and evidence, and not on keyword density.
 
 ---
 
@@ -197,7 +196,7 @@ The audit is engine-agnostic. Recommendations call out differences between Googl
 Usually not. Google limited FAQ rich results to a small set of site types. FAQ content and JSON-LD still help answer extraction on other surfaces. The skill will not promise rich results the site is not eligible for.
 
 **How is this different from Ahrefs or Semrush?**
-Those tools measure rankings, links, and (sometimes) snippet ownership historically. aeo-skills scores whether a page is *extractable and answerable* from the live HTML.
+Those tools measure rankings, links and, sometimes, past snippet ownership. aeo-skills scores whether a page is *extractable and answerable* from the live HTML.
 
 **Can I use this with geoskills?**
 Yes. Run `aeo-audit` for answer extraction and a GEO audit for crawler/entity/citation share. Do not mix composite scores; the models are not interchangeable.
@@ -217,7 +216,7 @@ Yes. Run `aeo-audit` for answer extraction and a GEO audit for crawler/entity/ci
 
 Initial public release.
 
-- **aeo-audit** — Scoring Model v1: Extractability 35%, Question Coverage 25%, Answer Schema 20%, Evidence 20%, plus a snippet eligibility gate (`noindex` / `nosnippet` / CSR-only answers)
+- **aeo-audit**: Scoring Model v1: Extractability 35%, Question Coverage 25%, Answer Schema 20%, Evidence 20%, plus a snippet eligibility gate (`noindex` / `nosnippet` / CSR-only answers)
 - Business-type adjustments for SaaS, E-commerce, Publisher, Local, and Agency
 - `AEO-AUDIT-META` machine-readable footer for monitor chaining
 - **aeo-fix-answers** / **aeo-fix-questions** / **aeo-fix-schema** aligned to the same rubric
@@ -239,6 +238,6 @@ Useful contributions: non-English hedge dictionaries, additional business-type p
 
 ## License
 
-Apache-2.0 — see [LICENSE](https://github.com/cybars69/aeo-skills/tree/main/LICENSE).
+Apache-2.0. See [LICENSE](https://github.com/cybars69/aeo-skills/tree/main/LICENSE).
 
-Packaging is inspired by other Agent Skills monorepos such as [geoskills](https://github.com/Cognitic-Labs/geoskills). This is an independent AEO project, not a fork and not affiliated with Cognitic Labs or AIvsRank.
+The packaging follows other Agent Skills monorepos such as [geoskills](https://github.com/Cognitic-Labs/geoskills). This is an independent AEO project, not a fork and not affiliated with Cognitic Labs or AIvsRank.
