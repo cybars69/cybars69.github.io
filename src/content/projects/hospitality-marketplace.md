@@ -10,7 +10,7 @@ kind: "Studio work · anonymized"
 featured: false
 ---
 
-A curated stays marketplace for a remote valley in Kashmir. The goal was that it should not feel like a generic booking site. It should feel like a careful local travel advisor: inspiring enough to browse, practical enough to remove doubt, and structured enough to turn visitors into bookings or planning enquiries.
+A curated stays marketplace for a remote valley in Kashmir. I wanted it to feel like a careful local travel advisor: a pleasure to browse, practical enough to remove doubt, and clear about how to book or send a planning enquiry.
 
 ## Three apps, one backend
 
@@ -20,7 +20,7 @@ A curated stays marketplace for a remote valley in Kashmir. The goal was that it
 
 All three sit on one FastAPI and PostgreSQL backend with around 150 endpoints across six domains.
 
-## The interesting parts
+<h2 id="the-interesting-parts">Inside the booking engine</h2>
 
 - **Booking state transitions.** A booking moves through explicit states, and payments are confirmed by webhook rather than trusted from the browser.
 - **Inventory sync.** iCal feeds keep availability consistent with the channels hosts already use.
@@ -29,7 +29,7 @@ All three sit on one FastAPI and PostgreSQL backend with around 150 endpoints ac
 
 <h2 id="auditing-it-like-a-real-ota">Auditing it like an online travel agency</h2>
 
-Before launch I audited the platform against what an online travel agency needs. It was strong on supply, demand and operations, and weak on distribution: no channel manager mapping, incomplete restriction modelling (closed-to-arrival, min and max stay, stop-sell), no booking amendment flow. Writing that gap list down made the launch plan honest.
+Before launch I audited the platform against what an online travel agency needs. It was strong on supply, demand and operations, and weak on distribution: no channel manager mapping, incomplete restriction modelling (closed-to-arrival, min and max stay, stop-sell), no booking amendment flow. Writing that gap list down kept the launch plan honest.
 
 It launched in 2026 and is in use.
 

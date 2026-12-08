@@ -12,4 +12,4 @@ kind: "Hand-written · killed"
 
 Telanon let you send anonymous messages to people.
 
-**Status: killed.** The site is no longer running. It stays here as part of the record, and the screenshot is what's left of it.
+**Status: killed.** The site is no longer running. The screenshot is what's left of it.

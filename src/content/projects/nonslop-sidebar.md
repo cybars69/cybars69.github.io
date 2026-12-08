@@ -1,6 +1,6 @@
 ---
 title: "Nonslop Sidebar"
-blurb: "A UX-first sidebar navigation skill for AI coding agents. Accessible, responsive, and actually usable."
+blurb: "A skill that teaches AI coding agents to build sidebars people can find their way around, on any screen and with a keyboard or screen reader."
 era: recent
 order: 21
 image: /images/projects/nonslop-sidebar-after.png

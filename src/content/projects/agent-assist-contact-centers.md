@@ -21,7 +21,7 @@ Swapping the transcription provider didn't help, and neither did re-architecting
 
 ## One model for every platform
 
-A team of two built the integration middleware; my teammate owned Genesys, and the rest was mine. Each platform (Salesforce, Amazon Connect, Talkdesk, NICE CXone) got an adapter into one internal model holding the contact, interaction, agent state, transcript and the AI's conversation before escalation, so the human never starts from zero.
+A team of two built the integration middleware; my teammate owned Genesys, and the rest was mine. Each platform (Salesforce, Amazon Connect, Talkdesk, NICE CXone) got an adapter into one internal model holding the contact, interaction, agent state, transcript and the AI's conversation before escalation, so the human agent starts with the full conversation.
 
 - Backoff and circuit breakers on every upstream call.
 - A Redis cache whose lifetime is the call: a dropped call invalidates it. Database load fell about 70% and responses got about 3× faster.
@@ -36,4 +36,4 @@ AWS Lambda, Amazon Connect, Kinesis Video Streams, WebSockets, Node.js, TypeScri
 ## Deep dives
 
 - [Call transcription from 10 seconds to under 1](/blog/transcription-latency-from-ten-seconds-to-under-one/): why the lag was in where the consumer started reading.
-- [One middleware, many contact-center platforms](/blog/one-middleware-four-contact-centers/): carrying the whole call across the AI-to-human handoff.
+- [Handing a call from AI to a human](/blog/one-middleware-four-contact-centers/): one model for many contact-center platforms.

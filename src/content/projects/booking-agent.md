@@ -22,11 +22,11 @@ WhatsApp → Twilio → Chatwoot (self-hosted) → agent-bot webhook
    → Chatwoot API → Twilio → WhatsApp
 ```
 
-A small, cheap model classifies intent. A stronger conversational model handles the reply through a tool loop against the database. There are five handlers: greeting, query, booking, FAQ and escalation. Chatwoot gives every business an inbox, conversation history and human takeover for free.
+A small, cheap model classifies intent. A stronger conversational model handles the reply through a tool loop against the database. There are five handlers: greeting, query, booking, FAQ and escalation. Chatwoot gives every business an inbox, conversation history and human takeover, so none of that had to be built.
 
 ## The rebuild
 
-The first version ran on an agent framework. It was heavy, had no tests or evals, and had a scraping pipeline nobody wanted to own. The rebuild dropped the framework entirely, and I wrote up both versions in [a WhatsApp booking agent, built twice](/blog/dropping-the-agent-framework/). It was planned in five phases: core agent, Chatwoot integration, onboarding, tests and evals, deployment.
+The first version ran on an agent framework. It had no tests or evals, and a scraping pipeline nobody wanted to own. The rebuild dropped the framework, and I wrote up both versions in [a WhatsApp booking agent, built twice](/blog/dropping-the-agent-framework/). It was planned in five phases: core agent, Chatwoot integration, onboarding, tests and evals, deployment.
 
 ## Onboarding from a URL
 
@@ -34,7 +34,7 @@ A new business shouldn't fill in forms. With everything to hand, a non-technical
 
 ## Composable configuration
 
-Identity, personality, business rules and knowledge are separate concerns that can change independently. Changing a guardrail shouldn't need a deploy, and businesses shouldn't need to touch code to change how their agent sounds. The agent's database and the operational booking backend are separate systems that deliberately do not sync.
+Identity, personality, business rules and knowledge are separate concerns that can change independently. Changing a guardrail shouldn't need a deploy, and businesses shouldn't need to touch code to change how their agent sounds. The agent's database and the operational booking backend are separate systems and do not sync.
 
 ## Stack
 

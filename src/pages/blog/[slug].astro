@@ -13,7 +13,10 @@ export async function getStaticPaths() {
 
 const { post, tn, prev, next } = Astro.props;
 const d = post.data;
-const { html, toc } = appNote(post.rendered?.html ?? '');
+const { html: body, toc } = appNote(post.rendered?.html ?? '');
+// Posts used to share these sections. Links to one that's gone land at the top of the text.
+const gone = ['what-happened', 'decisions', 'takeaways'].filter((id) => !toc.some((e) => e.id === id));
+const html = body.replace('<p>', `<p>${gone.map((id) => `<span id="${id}"></span>`).join('')}`);
 const url = new URL(`/blog/${post.id}/`, site.url).href;
 
 const jsonLd = {

@@ -1,17 +1,17 @@
 ---
-title: "iCal is not a channel manager: what ARI restrictions are and why a booking engine needs them"
+title: "iCal is not a channel manager"
 description: "An audit of a stays marketplace against what an online travel agency needs, and the availability, rates and inventory model behind it."
 date: 2026-03-25
 tags: [Marketplaces, Data modelling, Booking systems, Audits]
 ---
 
-When I built a stays marketplace for a remote valley in Kashmir, hosts needed a way to keep availability in sync with the calendars they already used. iCal feeds were the quick answer and they do work. But an audit I ran against "what a proper online travel agency (OTA) needs" made the limits very clear, and the gap list is a useful map of the domain.
+When I built a stays marketplace for a remote valley in Kashmir, hosts needed a way to keep availability in sync with the calendars they already used. iCal feeds were the quick answer and they do work. But an audit I ran against "what a proper online travel agency (OTA) needs" made the limits very clear, and the gap list doubles as a map of the domain.
 
 ## What the platform did well
 
-Around 150 endpoints across six domains: auth, customer, merchant, admin, one webhook and one iCal feed. Supply was strong (properties, room types, rate plans, availability, cancellation policy). Demand was strong (search, quotes, bookings, payments). Operations were strong (approvals, refunds, payouts, disputes, audit logs). Availability was **block-based**, at property, room-type and room-number scope.
+It had around 150 endpoints across six domains: auth, customer, merchant, admin, one webhook and one iCal feed. The audit rated all three sides strong: supply (properties, room types, rate plans, availability, cancellation policy), demand (search, quotes, bookings, payments) and operations (approvals, refunds, payouts, disputes, audit logs). Availability was **block-based**, at property, room-type and room-number scope.
 
-## What iCal actually carries
+<h2 id="what-ical-actually-carries">What iCal carries</h2>
 
 An iCal feed is a list of busy time ranges. It tells another system *when a room is taken*. It does not carry:
 
@@ -24,7 +24,7 @@ That makes it fine for "don't double-book this room across two calendars" and us
 
 ## ARI: availability, rates, inventory
 
-Channel managers exchange **ARI** (availability, rates and inventory) with per-night data. The audit's biggest finding was that the restriction layer was missing entirely. The terms are worth knowing:
+Channel managers exchange **ARI** (availability, rates and inventory) with per-night data. The audit's biggest finding was that the restriction layer was missing entirely. The terms:
 
 | Restriction | Meaning |
 |---|---|
@@ -53,7 +53,7 @@ CREATE TABLE ari_restrictions (
 );
 ```
 
-The important design choice is that restrictions are **per night and per channel**, and the booking engine evaluates them at quote time, not just at confirmation. Bulk *delta* pushes (only what changed) then keep partners current without resending the calendar.
+Restrictions are **per night and per channel**, and the booking engine evaluates them at quote time as well as at confirmation. Bulk *delta* pushes (only what changed) then keep partners current without resending the calendar.
 
 ## The booking lifecycle had holes too
 
@@ -65,15 +65,12 @@ The core flow was quote, payment, confirmation. An OTA also needs:
 - **invoices and receipts** (there was no endpoint to download one),
 - and **reconciliation artefacts** for merchants.
 
-None of those are exotic. They are what happens on day three of a guest's stay.
+These are ordinary events in the middle of a guest's stay.
 
 ## Other gaps the audit named
 
-Dynamic or demand-based pricing (rules were static), no overbooking protection documented, no consistent error-code taxonomy or rate limiting on the API, no customer-side review creation (only merchant moderation), single-currency assumptions, and a reports page that was a stub. Writing them next to the strengths kept the conversation about launch scope honest.
+The platform had no dynamic or demand-based pricing (rules were static), no documented overbooking protection, no consistent error codes or rate limiting on the API, and no way for customers to write reviews (only merchant moderation). It assumed a single currency, and the reports page was a stub. Listing the gaps next to the strengths kept the conversation about launch scope honest.
 
 ## What I took from it
 
-- Treat **iCal as a safety net for double-booking**, not as distribution.
-- Model restrictions as **per-night, per-channel data**.
-- Audit against the domain's actual lifecycle, not against your own feature list.
-- Say what the platform is *not* yet: the audit's most valuable line was a percentage, and it was not flattering.
+Audit against the domain's lifecycle, not against your own feature list. The audit's most valuable line was a percentage, and it was not flattering.

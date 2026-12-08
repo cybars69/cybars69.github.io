@@ -12,6 +12,4 @@ kind: "Founder"
 
 The website for **Valor Tutors**, which offers home tuitions, online classes, community batches and all-day doubt support for Classes 6 to 12 across the Kashmir Valley, taught by scholars from IIT, AIIMS, NIT, SKIMS and AMU.
 
-The image above is the site's current social preview, pulled straight from the site itself.
-
 [Visit valortutors.com](https://valortutors.com/)

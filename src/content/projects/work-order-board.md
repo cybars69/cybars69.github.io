@@ -1,6 +1,6 @@
 ---
 title: "Work-order board"
-blurb: "A deliberately minimal order system for a print shop. One work order, shared tasks, and workers who pick things up themselves."
+blurb: "A minimal order system for a print shop: one work order, shared tasks, and workers who pick things up themselves."
 era: recent
 order: 14
 image: /images/projects/work-order-board.png
@@ -12,11 +12,11 @@ featured: false
 
 Most order-management software adds stages, managers and assignment rules. This one removes them.
 
-**The whole model:** Sales creates one work order. Design and the selected print departments each receive a shared task. Workers pick tasks up themselves. Delivery appears once every selected print task is complete. There is no stage workflow, no manager tier, no auto-assignment and no assigning to a named person.
+**The whole model:** Sales creates one work order. Design and the selected print departments each receive a shared task. Workers pick tasks up themselves. Delivery appears once every selected print task is complete. There are no workflow stages or manager tier, and nobody is assigned work, by hand or automatically.
 
 It handles 50 internal orders a day, and updates appear instantly on every worker's screen.
 
-That restraint is the product. The print shop already knows who does what, and software that second-guesses them gets ignored.
+The print shop already knows who does what, and software that second-guesses them gets ignored.
 
 ## Under the hood
 
@@ -33,4 +33,4 @@ React, TypeScript, Ant Design, Hono, Cloudflare Workers, PostgreSQL, R2.
 
 ## Deep dives
 
-- [From workflow engine to kitchen tickets](/blog/one-state-machine-for-work-orders/): the task state machine, gates as data, direct-to-R2 uploads with a signed size cap, and the bootstrap performance fixes.
+- [A print shop's order system, rewritten as kitchen tickets](/blog/one-state-machine-for-work-orders/): the task state machine, gates as data, direct-to-R2 uploads with a signed size cap, and the bootstrap performance fixes.

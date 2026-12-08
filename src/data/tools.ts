@@ -43,7 +43,7 @@ export const toolGroups: ToolGroup[] = [
   {
     id: 'integrations',
     title: 'Messaging, payments & integrations',
-    intro: 'The glue between platforms, which is most of what makes software useful.',
+    intro: 'Connecting one platform to another, and keeping them connected.',
     items: [
       { name: 'Twilio', use: 'A sub-account per business, WhatsApp senders and an automated account lifecycle.', where: [STUDIO] },
       { name: 'WhatsApp Business', use: 'Embedded signup, business account connection and sender setup.', where: [STUDIO] },
@@ -63,7 +63,7 @@ export const toolGroups: ToolGroup[] = [
   {
     id: 'infra',
     title: 'Cloud & infrastructure',
-    intro: 'From Lambda fleets to one Worker per tenant.',
+    intro: 'Lambda fleets, plain servers, and one Worker per tenant.',
     items: [
       { name: 'AWS', use: 'Lambda, SQS, DynamoDB, Aurora, Cognito, CloudFormation, WAF, CloudWatch, EC2 and S3. A batch job went from 170 s to 40 s on distributed Lambda workers.', where: ['Airnguru'] },
       { name: 'Azure', use: 'Hosting enterprise applications.', where: ['Enterprise work'] },
@@ -73,13 +73,13 @@ export const toolGroups: ToolGroup[] = [
       { name: 'Nginx & Certbot', use: 'Reverse proxying and certificates inside a zero-touch provisioning engine.', where: [STUDIO] },
       { name: 'RabbitMQ & SQS', use: 'Queues, asynchronous routing and dead-letter retries.', where: ['Airnguru', STUDIO] },
       { name: 'GitHub Actions', use: 'CI that validates docs structure, architecture layers and tests.', where: ['Open source', STUDIO] },
-      { name: 'Linux', use: 'Servers, shells and everything in between.', where: ['Everywhere'] },
+      { name: 'Linux', use: 'Servers and shells.', where: ['Everywhere'] },
     ],
   },
   {
     id: 'observability',
     title: 'Observability',
-    intro: 'Kept separate from the application on purpose.',
+    intro: 'Kept separate from the application, so it still works when the app doesn’t.',
     items: [
       { name: 'Grafana', use: 'The single UI, with datasources and dashboards provisioned from files.', where: [STUDIO] },
       { name: 'Loki & Promtail', use: 'Centralised container logs, labelled from Compose metadata.', where: [STUDIO] },
@@ -110,7 +110,7 @@ export const toolGroups: ToolGroup[] = [
     title: 'Search & discoverability',
     intro: 'Making pages findable by people and by answer engines.',
     items: [
-      { name: 'Search Console', use: 'Measuring what actually earns clicks, and where pages compete with each other.', where: [STUDIO] },
+      { name: 'Search Console', use: 'Measuring what earns clicks, and where pages compete with each other.', where: [STUDIO] },
       { name: 'GEO & AEO audits', use: 'Auditing pages for citation and answer extraction, and writing the tools to do it.', where: ['Open source', STUDIO], href: '/projects/aeo-skills/' },
       { name: 'JSON-LD', use: 'Structured data that matches the visible content.', where: ['This site', STUDIO] },
       { name: 'llms.txt', use: 'A markdown index of a site for AI crawlers.', where: ['Open source', STUDIO] },
@@ -119,9 +119,9 @@ export const toolGroups: ToolGroup[] = [
   {
     id: 'practice',
     title: 'Engineering practice',
-    intro: 'The habits around the tools.',
+    intro: 'How I work, whatever the tools.',
     items: [
-      { name: 'ADRs', use: 'A short decision record for each architectural choice, so scope arguments become edits.', where: [STUDIO] },
+      { name: 'ADRs', use: 'A short decision record for each architectural choice, so scope arguments are settled in writing.', where: [STUDIO] },
       { name: 'Contract tests', use: 'Shared fixtures asserted from both sides of a service boundary.', where: [STUDIO] },
       { name: 'Docs as the system of record', use: 'AGENTS.md as a short map, with decision and handoff logs kept in the repo.', where: [STUDIO] },
       { name: 'Claude Code & Cursor', use: 'Agentic coding, audits and repo-level workflows.', where: ['Daily'] },

@@ -1,5 +1,5 @@
 ---
-title: "The control-plane seam: idempotent usage snapshots, an event outbox and HMAC commands"
+title: "Usage, events and commands between a store and its control plane"
 description: "How a per-tenant Worker and a central control plane talk to each other safely over unreliable networks, with no queue infrastructure."
 date: 2026-07-30
 tags: [Architecture, Cloudflare Workers, Idempotency, Security]
@@ -26,9 +26,9 @@ A cron trigger runs hourly in each store. It computes usage for the current bill
 }
 ```
 
-The control plane upserts on `(tenantId, periodKey)`. That makes the semantics simple: ingesting the same report twice, or missing five and receiving the sixth, produces the same stored state. There is **no local retry queue**. A failed push is logged, and the next hourly run recomputes and resends. Idempotency by construction beats retry machinery.
+The control plane upserts on `(tenantId, periodKey)`. Ingesting the same report twice, or missing five and receiving the sixth, produces the same stored state. There is **no local retry queue**. A failed push is logged, and the next hourly run recomputes and resends.
 
-Two details in the metrics are deliberate:
+Two of the metrics need explaining:
 
 - **Builds are split by trigger source.** Only admin-triggered builds may be metered or billed. Builds caused by the platform's own content cascades, or by the operator's rollouts and migrations, are the operator's cost of doing business.
 - **`activeStaffSeats` excludes suspended seats**, so it is the number to validate a downgrade against.
@@ -42,7 +42,7 @@ write event  ->  outbox (deduped on dedupeKey)  ->  hourly POST  ->  2xx? mark d
                                                               \-> otherwise attempts++, retry next hour
 ```
 
-The receiver treats `id` and `dedupeKey` as idempotency keys. Milestones are detected by scanning current state on the cron rather than by hooks in every code path, so `occurredAt` is accurate to within an hour. That is plenty for activation tracking, and it would be the wrong tool for an instant trigger. Knowing what a mechanism is *not* for is part of the design.
+The receiver treats `id` and `dedupeKey` as idempotency keys. Milestones are detected by scanning current state on the cron rather than by hooks in every code path, so `occurredAt` is accurate to within an hour. That is plenty for activation tracking, and it would be the wrong tool for an instant trigger.
 
 ## Commands: HMAC with a replay guard
 
@@ -54,7 +54,7 @@ x-nonce:      16-128 chars, base64url, remembered in KV for 600 s
 x-signature:  base64url(HMAC-SHA256(secret, "{timestamp}.{nonce}.{rawBody}"))
 ```
 
-The signature covers the timestamp, the nonce **and the raw body bytes**. The timestamp window bounds how long a captured request is replayable, and the nonce cache closes the window entirely. The nonce is remembered for 600 seconds, which is exactly the full width of the accepted window (300 seconds either side), so a request can never outlive its own replay guard. A sketch of the verification:
+The signature covers the timestamp, the nonce **and the raw body bytes**. The timestamp window bounds how long a captured request is replayable, and the nonce cache closes the window entirely. The nonce is remembered for 600 seconds, which is the full width of the accepted window (300 seconds either side), so a request can never outlive its own replay guard. A sketch of the verification:
 
 ```ts
 const skew = Math.abs(Date.now() / 1000 - Number(timestamp));
@@ -65,11 +65,11 @@ if (!timingSafeEqual(expected, signature)) return reject('bad signature');
 await KV.put(`nonce:${nonce}`, '1', { expirationTtl: 600 });
 ```
 
-The build-status callback is the one command that changes what a storefront serves, and it is built to be safe to repeat: replaying the same status returns `{ ok: true, replay: true }`, transitions are validated, and the `active` status atomically supersedes the previous build and flips the theme pointer. It **swaps, never takes the store down**. The source download for a build uses a one-time token that is stored hashed and expires.
+The build-status callback is the one command that changes what a storefront serves, and it is built to be safe to repeat: replaying the same status returns `{ ok: true, replay: true }`, transitions are validated, and the `active` status atomically supersedes the previous build and flips the theme pointer, so the store never goes down during the swap. The source download for a build uses a one-time token that is stored hashed and expires.
 
 ## What the store refuses to decide
 
-A short table on the contract page turned out to be the most useful part:
+The most useful part of the contract page is a short table:
 
 | Decision | Who makes it |
 |---|---|
@@ -79,11 +79,4 @@ A short table on the contract page turned out to be the most useful part:
 | Custom domains and certificates | The control plane, which passes the active hostname list down |
 | Merchant lifecycle email | The control plane. The store only sends shopper-facing mail |
 
-Writing "the platform explicitly does not decide this" as a table is a cheap way to prevent a decade of accidental coupling.
-
-## Takeaways
-
-- Prefer **full-state, keyed upserts** over deltas when the network is unreliable.
-- An **outbox in the sender's own database** gives at-least-once delivery without a broker.
-- HMAC signs *timestamp, nonce and body*; the nonce store must outlive the timestamp window.
-- Make state-changing commands idempotent, and make the important one a **swap**.
+Writing down what the store does not decide is a cheap way to prevent years of accidental coupling.

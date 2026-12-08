@@ -10,7 +10,7 @@ kind: "Client work · anonymized"
 featured: false
 ---
 
-A website for a clinic, built for two audiences: patients and the AI assistants patients increasingly ask first.
+A website for a clinic, built for patients and for the AI assistants that patients increasingly ask first.
 
 ## Readable by agents
 

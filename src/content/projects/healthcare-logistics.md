@@ -17,11 +17,11 @@ Authentication is shared across every surface. Access tokens are JWTs, refresh t
 
 ## The patient app
 
-A React Native app for signed-in patients to order medicines and book appointments. The operator side is deliberately small: three focused admin consoles for e-commerce operations, prescription review (pharmacists verify or escalate, interns contact patients and adjust or reject orders from a mobile-first workspace), and appointment disputes. Anything lab-shaped stays visible but marked "coming soon", and upsells that would blur the scope were explicitly excluded.
+A React Native app for signed-in patients to order medicines and book appointments. The operator side is small: three admin consoles for e-commerce operations, prescription review (pharmacists verify or escalate, interns contact patients and adjust or reject orders from a mobile-first workspace), and appointment disputes. Anything lab-shaped stays visible but marked "coming soon", and upsells that would blur the scope were left out.
 
 ## Observability, kept separate
 
-Logs and metrics run as their own stack: Grafana, Loki, Promtail, Prometheus, cAdvisor and node exporter, in a separate compose file from the application, with a provisioned host dashboard. When the app is on fire, the tooling to look at the fire shouldn't be in the same building.
+Logs and metrics run as their own stack: Grafana, Loki, Promtail, Prometheus, cAdvisor and node exporter, in a separate compose file from the application, with a provisioned host dashboard. If the app goes down, the tools for finding out why stay up.
 
 ## Documents with an authority order
 

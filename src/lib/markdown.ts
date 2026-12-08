@@ -128,7 +128,7 @@ export async function projectsIndexMd() {
       .map((p) => `- [${p.data.title}](${abs(`/projects/${p.id}.md`)}): ${p.data.blurb}${p.data.status === 'killed' ? ' (retired)' : ''}`)
       .join('\n')}`;
   return [
-    header('Work', '/projects/', 'Platforms, pipelines, agents and tools. Client and studio projects are anonymous: no names, just the engineering.'),
+    header('Work', '/projects/', 'Platforms, pipelines, agents and tools. Client and studio projects are described without names.'),
     section('Recent work', 'recent'),
     section('Side projects', 'side'),
     section('Written by hand', 'pre-ai'),

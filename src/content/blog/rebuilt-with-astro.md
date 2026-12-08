@@ -25,4 +25,4 @@ The routine is `npm run build`, commit `docs/`, push. Pages serves whatever is i
 
 ## What didn't change
 
-The look. Same fonts, same frosted cards, same Bootstrap 4 underneath. The point was to make the site easier to keep adding to, not to redesign it.
+The look: it has the same fonts, the same frosted cards and Bootstrap 4 underneath. I only wanted a site that was easier to keep adding to.

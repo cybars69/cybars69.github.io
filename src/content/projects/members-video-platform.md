@@ -32,5 +32,5 @@ TypeScript, Cloudflare Workers, Astro, Hono, React, D1, Better Auth, R2, Queues,
 
 ## Deep dives
 
-- [Encrypted HLS on one Worker](/blog/encrypted-hls-on-one-worker/): the pipeline, the player, and what a copied link gets you.
+- [Encrypted HLS video on one Worker](/blog/encrypted-hls-on-one-worker/): the pipeline, the player, and what a copied link gets you.
 - [From Next.js to Astro in a day](/blog/next-to-astro-on-one-worker/): the rendering rule behind the rebuild.

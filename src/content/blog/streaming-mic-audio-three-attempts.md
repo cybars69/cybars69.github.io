@@ -1,28 +1,15 @@
 ---
 title: "A voice interview simulator: two days to build, three weeks to make it keep up"
-description: "Speech in, LLM, speech out, working end to end in two days. Then the hard part: a blocked event loop killing WebSocket pings, a frontend memory leak, and three attempts at streaming microphone audio intact."
+description: "The whole loop worked end to end in two days. Then came dropped sockets, a frontend memory leak, and three attempts at streaming microphone audio intact."
 date: 2026-01-03
 tags: [Voice AI, Audio, WebAudio, Socket.IO, asyncio, Debugging]
 ---
 
 I built a voice interview simulator. You upload a résumé, then talk. A backend transcribes you, an LLM plays the interviewer, and a voice speaks its reply. The whole loop (speech-to-text, LLM, text-to-speech) worked end to end in two days.
 
-Making it behave like a conversation took another three weeks. None of it was AI work. It was the streaming plumbing around the models: an event loop, a socket, browser audio APIs. Each bug looked like a configuration problem and turned out to be a wrong assumption.
+Making it behave like a conversation took another three weeks, all of it on the streaming code around the models: an event loop, a socket, browser audio APIs. Each bug looked like a configuration problem and came from a wrong assumption.
 
-## Timeline
-
-| Date | What happened |
-|---|---|
-| 2025-12-14 | A deliberately non-scalable MVP running. |
-| 2025-12-15 | Text-to-speech, speech-to-text and the LLM working end to end. |
-| 2025-12-16 | Résumé upload fixed. |
-| 2026-01-01 | Blocking calls moved off the event loop; sessions survive reconnects; frontend memory leaks fixed. |
-| 2026-01-03 | Streaming microphone audio, on the third attempt; transcripts stream to the page. |
-| 2026-01-05 | Audio and transcript saved even when an interview ends abruptly. |
-
-## What happened
-
-### The shape
+## The shape
 
 ```text
 browser mic ──Socket.IO──> FastAPI + python-socketio
@@ -33,7 +20,7 @@ browser mic ──Socket.IO──> FastAPI + python-socketio
 
 Socket.IO carries everything: session start, audio, transcript updates and the reply audio. The MVP was a single process with in-memory sessions, which was the right call for two days of work and set up most of what followed.
 
-### Bug 1: the socket that kept dropping
+## Bug 1: the socket that kept dropping
 
 Three symptoms looked unrelated:
 
@@ -52,9 +39,9 @@ reply_audio = await asyncio.to_thread(text_to_speech, reply)
 
 Blocking work runs on a thread pool, the loop keeps answering heartbeats, and the disconnects stop.
 
-Behind it was a second bug. On disconnect the server deleted the session immediately, so a client returning after a network blip got "Invalid session". Sessions are now marked disconnected and kept, and a `reconnect_session` event attaches the surviving session to the new socket ID. State tied to a socket ID is state tied to a connection. A session needs an identity of its own.
+Behind it was a second bug. On disconnect the server deleted the session immediately, so a client returning after a network blip got "Invalid session". Sessions are now marked disconnected and kept, and a `reconnect_session` event attaches the surviving session to the new socket ID. A session needs an ID of its own, separate from the socket's.
 
-### Bug 2: the page that got slower
+## Bug 2: the page that got slower
 
 Long interviews made the page progressively heavier. Every leak was the same mistake: a resource created in a React effect with nothing to release it.
 
@@ -62,17 +49,17 @@ Long interviews made the page progressively heavier. Every leak was the same mis
 - **Animation frames.** The visualiser's draw loop was never cancelled on unmount. Every mount added another loop.
 - **Polling intervals and timeouts.** The interview room polled a playback queue with intervals that outlived the component. They're now tracked in a `Set` and cleared on unmount, along with a pending "latest transcript" timeout.
 
-### Bug 3: audio that arrived corrupt
+## Bug 3: audio that arrived corrupt
 
 The next feature was streaming: send audio while the candidate speaks, so the reply can start sooner and the page can show the transcript as they speak.
 
 **The naive version.** `MediaRecorder` with a 500 ms timeslice, each chunk sent over the socket and concatenated on the server. It produced corrupt or silent audio, because WebM is a container: only the **first** chunk carries the header (the EBML metadata). Later chunks are bare cluster data, and none of them can be decoded on its own.
 
-**Attempt 1: record WAV.** WAV is one header plus raw samples, so chunks concatenate trivially. I wrote it up with a RIFF layout table and a bandwidth estimate (16 kHz mono for 10 s is about 320 KB, against 50–80 KB for Opus: negligible). It failed because browsers don't support recording `audio/wav` through `MediaRecorder`. The "fallback" (WebM again, with only a console warning) was the path that actually ran.
+**Attempt 1: record WAV.** WAV is one header plus raw samples, so chunks concatenate trivially. I wrote it up with a RIFF layout table and a bandwidth estimate (16 kHz mono for 10 s is about 320 KB, against 50–80 KB for Opus: negligible). It failed because browsers don't support recording `audio/wav` through `MediaRecorder`. The "fallback" (WebM again, with only a console warning) was the path that ran.
 
-**Attempt 2: decode each chunk to PCM in the browser.** Keep WebM and decode every chunk with `decodeAudioData`. That write-up was titled "Final Solution" and listed six green ticks. It failed for the original reason in a new costume: `decodeAudioData` needs a decodable file, and a headerless chunk isn't one.
+**Attempt 2: decode each chunk to PCM in the browser.** Keep WebM and decode every chunk with `decodeAudioData`. That write-up was titled "Final Solution" and listed six green ticks. It failed for the original reason: `decodeAudioData` needs a decodable file, and a headerless chunk isn't one.
 
-**Attempt 3: skip the codec.** Stop encoding something that immediately needs decoding. An **AudioWorklet** delivers raw microphone samples as they arrive, so there is never a container to reassemble:
+**Attempt 3: skip the codec.** An **AudioWorklet** delivers raw microphone samples as they arrive, so there is never a container to reassemble:
 
 ```js
 // pcm-capture-processor.js (runs on the audio thread)
@@ -100,21 +87,19 @@ The page runs a dedicated 16 kHz `AudioContext`, which is what speech-to-text wa
 
 The last fix came two days later: audio and transcript are now saved when an interview ends abruptly, not only on a clean finish.
 
-### What the three weeks taught
+## What the three weeks taught
 
 - **Verify the platform before writing the design.** One `MediaRecorder.isTypeSupported('audio/wav')` call in a console would have killed attempt 1 in ten seconds.
 - **A doc that says "final solution" before it has run is a liability.** It should say "proposed" until a run produces the log line it promises.
 - **If pings time out, look for blocking code** before touching timeout values.
-- **Every effect that creates something must release it.** Audio nodes, animation frames and intervals are all resources.
-- **Keep the contract stable and swap the implementation.** "PCM chunks in, WAV out" was the right boundary, which is why the final fix was frontend-only.
 
-## Decisions
+## Timeline
 
-| Decision | Why | Alternative rejected |
-|---|---|---|
-| Single-process MVP with in-memory sessions | End to end in two days; scale wasn't the question yet | Designing for scale up front |
-| `asyncio.to_thread` for STT and TTS | Keeps the loop free to answer heartbeats | Longer ping timeouts |
-| Sessions outlive sockets | Network blips are normal | Deleting the session on disconnect |
-| One `MediaElementSource` per element, in a `WeakMap` | The browser allows only one; reuse is the only safe path | Recreating on every render |
-| AudioWorklet raw PCM | No container, nothing to reassemble or decode | WAV recording; per-chunk decoding |
-| Backend contract unchanged: PCM in, WAV out | The fix stayed in one place | Re-architecting both ends |
+| Date | What happened |
+|---|---|
+| 2025-12-14 | A deliberately non-scalable MVP running. |
+| 2025-12-15 | Text-to-speech, speech-to-text and the LLM working end to end. |
+| 2025-12-16 | Résumé upload fixed. |
+| 2026-01-01 | Blocking calls moved off the event loop; sessions survive reconnects; frontend memory leaks fixed. |
+| 2026-01-03 | Streaming microphone audio, on the third attempt; transcripts stream to the page. |
+| 2026-01-05 | Audio and transcript saved even when an interview ends abruptly. |

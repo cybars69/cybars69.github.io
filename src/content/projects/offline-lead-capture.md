@@ -41,13 +41,13 @@ It uses a key pair. The iPad only has the public key, which can lock a lead but 
 
 ## Sync that can fail halfway
 
-Event Wi-Fi doesn't just go down. It comes back for ten seconds, accepts half a request and leaves again. Sync is built for that:
+Event Wi-Fi can come back for ten seconds, accept half a request and drop again. Sync is built for that:
 
 - **Two ways to start.** It runs when the connection returns, and staff can tap Sync before they pack up.
-- **Nothing is deleted on hope.** A lead stays on the iPad until the server confirms it was saved. If the connection drops first, the lead is still there for the next attempt.
+- **Nothing is deleted early.** A lead stays on the iPad until the server confirms it was saved. If the connection drops first, the lead is still there for the next attempt.
 - **Sending twice is harmless.** If the server saved a lead but its reply got lost, the iPad sends it again. The ID was made on the iPad, so the server recognises the repeat and doesn't create a duplicate.
 - **Nothing stays behind.** Once a lead is confirmed, its copy on the iPad is deleted.
-- **Staff can see where they stand.** The app shows how many leads are still waiting, so nobody has to guess whether it's safe to put the iPad away.
+- **Staff can see what's left.** The app shows how many leads are still waiting, so nobody has to guess whether it's safe to put the iPad away.
 
 ## Forms without a developer
 

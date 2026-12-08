@@ -62,9 +62,9 @@ export const linkGroups: LinkGroup[] = [
 export const socials = linkGroups[0].items.filter((l) => l.href.startsWith('http'));
 
 export const about = [
-  'I’m a software engineer from Kashmir who likes owning the whole thing: the API, the integrations, the deployment, and the interface people actually touch.',
+  'I’m a software engineer from Kashmir who likes owning the whole thing: the API, the integrations, the deployment, and the interface people use.',
   'Right now I’m a forward deployed engineer at Gruve, working inside Bio-Rad. I sit with a team, learn how the work gets done, and turn the spreadsheets, inboxes and printouts into software.',
-  'Before that I was lead engineer and architect at a small studio, where I built a stays marketplace for a remote valley, a white-label commerce platform that AI agents can operate over MCP, and conversational booking agents on WhatsApp. Earlier: distributed data pipelines on AWS Lambda, and streaming transcription and contact-centre integrations at Kore.ai.',
+  'Before that I was lead engineer and architect at a small studio, where I built a stays marketplace for a remote valley, a white-label commerce platform that AI agents can operate over MCP, and conversational booking agents on WhatsApp. Earlier, I worked on distributed data pipelines on AWS Lambda, and on streaming transcription and contact-centre integrations at Kore.ai.',
   'I studied Electrical Engineering at IIT Hyderabad. On the side I write open-source agent skills, scrape things, and make generative art.',
 ];
 

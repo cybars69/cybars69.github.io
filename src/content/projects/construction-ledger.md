@@ -11,11 +11,11 @@ kind: "Client work · anonymized"
 featured: false
 ---
 
-A construction business wanted one place to run projects, vendors, clients, stock and invoices. Underneath every screen is a ledger, and a ledger has one job: never be wrong about money. The spec was written on 25 September 2026 and the system was in production on the 28th.
+A construction business wanted one place to run projects, vendors, clients, stock and invoices. Under every screen is a ledger that must never be wrong about money. The spec was written on 25 September 2026 and the system was in production on the 28th.
 
 ## The database says no
 
-Three rules came before any code: integer paise everywhere, append-only ledgers, and names frozen at posting time. The rules don't live only in application code. SQLite triggers refuse any update or delete on append-only tables, any change to a posted document, and any posting whose debits and credits don't balance across at least two lines. A bug in a route, or a script written against the database next year, still can't write a bad row.
+Three rules came before any code: integer paise everywhere, append-only ledgers, and names frozen at posting time. They're enforced in the database as well as in application code. SQLite triggers refuse any update or delete on append-only tables, any change to a posted document, and any posting whose debits and credits don't balance across at least two lines. A bug in a route, or a script written against the database next year, still can't write a bad row.
 
 ## One engine, two databases
 

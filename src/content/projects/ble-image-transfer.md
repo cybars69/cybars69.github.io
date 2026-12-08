@@ -10,6 +10,6 @@ github: https://github.com/cybars69/Web-BLE-Img-Transfer-Test
 kind: "Side project"
 ---
 
-Transfers an image from the browser over Web Bluetooth to a BLE receiver, which displays it on an e-paper display.
+Sends an image from the browser over Web Bluetooth to a BLE receiver, which shows it on an e-paper display.
 
 [Source on GitHub](https://github.com/cybars69/Web-BLE-Img-Transfer-Test)
