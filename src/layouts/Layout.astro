@@ -6,6 +6,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import type { PageKey } from '../data/nav';
 import { site, ogImage as ogDefault } from '../data/site';
 import { twinPath } from '../lib/markdown';
+import { ogImagePath } from '../data/og';
 
 interface Props {
   title: string;
@@ -13,13 +14,18 @@ interface Props {
   /** the menu section this page belongs to */
   active?: PageKey;
   jsonLd?: object | object[];
+  /** a 1200×630 image of the page's own; otherwise one is drawn at build time (src/pages/og) */
   ogImage?: string;
+  ogImageAlt?: string;
   ogType?: 'website' | 'article';
 }
-const { title, description = site.description, active, jsonLd, ogImage: ogImageProp, ogType = 'website' } = Astro.props;
+const { title, description = site.description, active, jsonLd, ogImage: ogImageProp, ogImageAlt, ogType = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const twin = twinPath(Astro.url.pathname);
-const ogImage = ogImageProp ?? new URL(ogDefault.src, site.url).href;
+const drawn = ogImagePath(Astro.url.pathname);
+const ogImage = ogImageProp ?? new URL(drawn ?? ogDefault.src, site.url).href;
+// a drawn card shows the page's title, so the title is its alt text
+const ogAlt = ogImageAlt ?? (ogImageProp || drawn ? title : ogDefault.alt);
 const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
@@ -49,13 +55,15 @@ const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    {!ogImageProp && <meta property="og:image:width" content="1200" />}
-    {!ogImageProp && <meta property="og:image:height" content="630" />}
-    {!ogImageProp && <meta property="og:image:alt" content={ogDefault.alt} />}
+    <meta property="og:image:type" content={ogImage.endsWith('.jpg') ? 'image/jpeg' : 'image/png'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <slot name="head" />
     {ldBlocks.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}

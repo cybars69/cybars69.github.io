@@ -20,7 +20,7 @@ const visit = retired(p) ? undefined : p.live;
 const { html, toc } = appNote(project.rendered?.html ?? '', { dropTitle: p.readme });
 ---
 
-<Layout title={`${p.title} · ${site.name}`} description={p.blurb} active="projects" ogImage={new URL(p.image, Astro.site).href}>
+<Layout title={`${p.title} · ${site.name}`} description={p.blurb} active="projects" ogImage={new URL(p.image, Astro.site).href} ogImageAlt={p.alt}>
   <Article
     back={{ href: '/projects/', label: 'Work' }}
     label={[category(p), p.year].filter(Boolean).join(' · ')}

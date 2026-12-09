@@ -3,7 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import Article from '../../components/Article.astro';
 import { techNotes, isoDate, shortDate } from '../../lib/numbering';
 import { appNote, readingTime } from '../../lib/appnote';
-import { site, ogImage } from '../../data/site';
+import { site } from '../../data/site';
+import { ogImagePath } from '../../data/og';
 
 export async function getStaticPaths() {
   const notes = await techNotes();
@@ -29,7 +30,7 @@ const jsonLd = {
   mainEntityOfPage: url,
   identifier: tn,
   keywords: d.tags.join(', '),
-  image: new URL(ogImage.src, site.url).href,
+  image: new URL(ogImagePath(`/blog/${post.id}/`)!, site.url).href,
   author: { '@type': 'Person', name: site.fullName, alternateName: site.handle, url: site.url },
   publisher: { '@type': 'Person', name: site.fullName, url: site.url },
 };
