@@ -19,7 +19,6 @@
   },
   "devDependencies": {
     "cloudflared": "^0.7.3",
-    "geist": "^1.9.2",
     "satori": "^0.64.3",
     "sharp": "^0.35.4",
     "wrangler": "^4.156.0"

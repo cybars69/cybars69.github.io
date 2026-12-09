@@ -10,15 +10,15 @@ export const OG_HEIGHT = 630;
 
 const C = { paper: '#F6F3EA', ink: '#1B1A17', ink2: '#55524A', marker: '#F5D547' };
 
-// Static TTFs from the `geist` package: satori can't read woff2 or variable fonts.
-const fontDir = path.join(process.cwd(), 'node_modules/geist/dist/fonts');
+// Static Geist TTFs (OFL, see og-fonts/LICENSE.txt): satori can't read woff2 or variable fonts.
+const fontDir = path.join(process.cwd(), 'src/lib/og-fonts');
 const font = (file: string) => fs.readFileSync(path.join(fontDir, file));
 let fonts: Parameters<typeof satori>[1]['fonts'] | undefined;
 const loadFonts = () =>
   (fonts ??= [
-    { name: 'Geist', data: font('geist-sans/Geist-Regular.ttf'), weight: 400, style: 'normal' },
-    { name: 'Geist', data: font('geist-sans/Geist-Bold.ttf'), weight: 700, style: 'normal' },
-    { name: 'Geist Mono', data: font('geist-mono/GeistMono-Medium.ttf'), weight: 500, style: 'normal' },
+    { name: 'Geist', data: font('Geist-Regular.ttf'), weight: 400, style: 'normal' },
+    { name: 'Geist', data: font('Geist-Bold.ttf'), weight: 700, style: 'normal' },
+    { name: 'Geist Mono', data: font('GeistMono-Medium.ttf'), weight: 500, style: 'normal' },
   ]);
 
 const svgData = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
